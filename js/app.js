@@ -159,7 +159,7 @@ function crearTarjetaNegocio(negocio) {
 
   return `
     <article class="tarjeta group relative">
-      <div class="relative overflow-hidden rounded-2xl bg-stone-100">
+      <div class="relative overflow-hidden rounded-2xl bg-stone-100 ring-1 ring-black/10">
         <img src="${escaparHTML(foto)}" alt="Foto de ${nombre}" loading="lazy" decoding="async"
              width="800" height="450"
              class="aspect-[16/9] w-full object-cover transition duration-300 group-hover:scale-105 ${cerrado ? 'foto-cerrado' : ''}"

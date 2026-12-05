@@ -49,7 +49,7 @@ function crearGaleria(negocio) {
 
   return `
     <section class="relative -mx-4 md:mx-0" aria-label="Galería de fotos${fotos.length > 1 ? ', desliza para ver más' : ''}">
-      <div id="galeria" class="galeria flex overflow-x-auto md:rounded-3xl" tabindex="0">
+      <div id="galeria" class="galeria flex overflow-x-auto border-b border-stone-200 md:rounded-3xl md:border" tabindex="0">
         ${imagenes}
       </div>
       ${contador}
