@@ -16,7 +16,7 @@ Esta es la **Fase 1**: una página estática sin usuarios ni base de datos. Los 
 - Sección de **Urgencias** con botón para llamar.
 - Etiqueta "Abierto ahora" o "Cerrado" calculada con la hora actual. Funciona con horarios que pasan de la medianoche (ej. tacos de 7 p.m. a 2 a.m.).
 - Página de detalle con portada, logo, horario por día, mapa de Google Maps, menú o precios, y botones de WhatsApp, llamar y "Cómo llegar".
-- Botón para que los negocios pidan su registro gratis por WhatsApp.
+- Botón para que los negocios pidan información para registrarse por WhatsApp.
 
 ## 🧰 Tecnologías
 

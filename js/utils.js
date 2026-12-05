@@ -12,7 +12,7 @@
    ------------------------------------------------------------- */
 
 // Tu número de WhatsApp a 10 dígitos (sin +52). Aquí llegan las
-// solicitudes de "¿Tienes un negocio? Regístralo gratis".
+// solicitudes de "¿Tienes un negocio? Súmate a Conecta Ayotlán".
 const WHATSAPP_ADMIN = '3326352862';
 
 // Clave de país de México para los enlaces de WhatsApp y llamadas.
@@ -22,7 +22,7 @@ const CLAVE_PAIS = '52';
 const MENSAJE_CLIENTE = 'Hola, te encontré en Conecta Ayotlán';
 
 // Mensaje que se prellena cuando alguien quiere registrar su negocio.
-const MENSAJE_REGISTRO = 'Hola, quiero registrar mi negocio gratis en Conecta Ayotlán';
+const MENSAJE_REGISTRO = 'Hola, me interesa registrar mi negocio en Conecta Ayotlán';
 
 // Ruta del archivo con los negocios (en la Fase 2 será Supabase).
 const RUTA_DATOS = 'data/negocios.json';

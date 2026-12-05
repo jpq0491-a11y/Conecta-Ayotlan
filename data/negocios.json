@@ -188,6 +188,15 @@
     "aDomicilio": false,
     "urgencias": false,
     "destacado": false,
+    "horario": {
+      "lunes": { "abre": "10:00", "cierra": "19:00" },
+      "martes": { "abre": "10:00", "cierra": "19:00" },
+      "miercoles": { "abre": "10:00", "cierra": "19:00" },
+      "jueves": { "abre": "10:00", "cierra": "19:00" },
+      "viernes": { "abre": "10:00", "cierra": "19:00" },
+      "sabado": { "abre": "10:00", "cierra": "19:00" },
+      "domingo": null
+    },
     "menu": [
       { "producto": "Limpieza facial profunda" },
       { "producto": "Hidratación profunda" },
