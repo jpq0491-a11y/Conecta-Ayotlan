@@ -179,8 +179,8 @@
     "id": "mahe-spa-beauty",
     "nombre": "Mahe SPA - BEAUTY",
     "categoria": "belleza",
-    "subcategoria": "Spa y tratamientos faciales",
-    "descripcion": "Spa de belleza con servicios faciales: limpieza e hidratación profunda, tratamientos calmante, despigmentante, anti-acné, reafirmante y efecto botox, y dermapen (microneedling).",
+    "subcategoria": "Spa, tratamientos faciales y corporales",
+    "descripcion": "Este es tu momento. Tu pausa. Tu lugar. 🤍\n\nAquí encontrarás tranquilidad, calidad y confianza. Trabajamos con técnicas profesionales en un espacio pensado para desconectar y relajarte, donde tu bienestar y tu seguridad son siempre lo más importante. 🫰🏽",
     "telefono": "3487892581",
     "whatsapp": "3487892581",
     "logo": "img/mahe_spa_beauty/logo.webp",
@@ -198,14 +198,17 @@
       "domingo": null
     },
     "menu": [
-      { "producto": "Limpieza facial profunda" },
-      { "producto": "Hidratación profunda" },
-      { "producto": "Tratamiento calmante" },
-      { "producto": "Tratamiento despigmentante" },
-      { "producto": "Control anti-acné" },
-      { "producto": "Tratamiento reafirmante (rejuvenecimiento)" },
-      { "producto": "Tratamiento efecto botox" },
-      { "producto": "Dermapen (microneedling)" }
+      { "producto": "Limpieza facial profunda", "grupo": "Faciales" },
+      { "producto": "Hidratación profunda", "grupo": "Faciales" },
+      { "producto": "Tratamiento calmante", "grupo": "Faciales" },
+      { "producto": "Tratamiento despigmentante", "grupo": "Faciales" },
+      { "producto": "Control anti-acné", "grupo": "Faciales" },
+      { "producto": "Tratamiento reafirmante (rejuvenecimiento)", "grupo": "Faciales" },
+      { "producto": "Tratamiento efecto botox", "grupo": "Faciales" },
+      { "producto": "Dermapen (microneedling)", "grupo": "Faciales" },
+      { "producto": "Presoterapia", "grupo": "Corporales" },
+      { "producto": "Maderoterapia", "grupo": "Corporales" },
+      { "producto": "Masajes relajantes", "grupo": "Corporales" }
     ],
     "catalogo": [
       {

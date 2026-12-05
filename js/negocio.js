@@ -126,7 +126,7 @@ function crearDescripcion(negocio) {
   return `
     <section>
       <h2 class="text-xl font-extrabold tracking-tight">Acerca de</h2>
-      <p class="mt-2 leading-relaxed text-stone-600">${escaparHTML(negocio.descripcion)}</p>
+      <p class="mt-2 whitespace-pre-line leading-relaxed text-stone-600">${escaparHTML(negocio.descripcion)}</p>
     </section>`;
 }
 
@@ -140,28 +140,56 @@ function crearMenu(negocio) {
   // Título: "Menú" para comida; "Servicios" si nada tiene precio; si no, "Precios".
   const conPrecios = negocio.menu.some(item => item.precio != null);
   const titulo = negocio.categoria === 'comida' ? 'Menú' : conPrecios ? 'Precios' : 'Servicios';
-  const tarjetas = negocio.menu.map(item => {
-    const producto = escaparHTML(item.producto);
-    const mensaje = MENSAJE_CLIENTE + '. Me interesa: ' + item.producto;
-    return `
-      <li class="flex items-center justify-between gap-3 rounded-2xl border border-stone-200 p-4">
-        <div class="min-w-0">
-          <p class="font-bold leading-snug">${producto}</p>
-          <p class="mt-0.5 text-sm font-medium text-stone-500">${item.precio != null ? formatearPrecio(item.precio) : 'Pregunta el precio'}</p>
-        </div>
-        <a href="${crearEnlaceWhatsApp(negocio.whatsapp, mensaje)}" target="_blank" rel="noopener"
-           class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xl font-bold hover:bg-stone-900 hover:text-white"
-           aria-label="Pedir ${producto} por WhatsApp">+</a>
-      </li>`;
-  }).join('');
+  // Si los productos traen "grupo" (ej. "Faciales", "Corporales"), los separamos con subtítulos.
+  const grupos = agruparMenu(negocio.menu);
+  const contenido = grupos.map(({ nombre, items }) => `
+      ${nombre ? `<h3 class="mt-6 text-base font-extrabold text-stone-800">${escaparHTML(nombre)}</h3>` : ''}
+      <ul class="mt-3 grid gap-3 sm:grid-cols-2">${items.map(item => crearTarjetaMenu(negocio, item)).join('')}</ul>`
+  ).join('');
 
   return `
     <section class="mt-10">
       <h2 class="text-xl font-extrabold tracking-tight">${titulo}</h2>
       <p class="text-sm text-stone-500">Toca + para pedir o preguntar por WhatsApp</p>
-      <ul class="mt-4 grid gap-3 sm:grid-cols-2">${tarjetas}</ul>
+      ${contenido}
       ${conPrecios ? '<p class="mt-3 text-xs text-stone-500">Precios de referencia, pueden cambiar. Confirma con el negocio.</p>' : ''}
     </section>`;
+}
+
+/**
+ * Agrupa los productos del menú por su campo "grupo", respetando el orden.
+ * Los que no tienen grupo quedan en un grupo sin nombre.
+ */
+function agruparMenu(menu) {
+  const grupos = [];
+  for (const item of menu) {
+    const nombre = item.grupo || '';
+    let grupo = grupos.find(g => g.nombre === nombre);
+    if (!grupo) {
+      grupo = { nombre, items: [] };
+      grupos.push(grupo);
+    }
+    grupo.items.push(item);
+  }
+  return grupos;
+}
+
+/**
+ * Tarjeta de un producto o servicio del menú, con botón "+" a WhatsApp.
+ */
+function crearTarjetaMenu(negocio, item) {
+  const producto = escaparHTML(item.producto);
+  const mensaje = MENSAJE_CLIENTE + '. Me interesa: ' + item.producto;
+  return `
+    <li class="flex items-center justify-between gap-3 rounded-2xl border border-stone-200 p-4">
+      <div class="min-w-0">
+        <p class="font-bold leading-snug">${producto}</p>
+        <p class="mt-0.5 text-sm font-medium text-stone-500">${item.precio != null ? formatearPrecio(item.precio) : 'Pregunta el precio'}</p>
+      </div>
+      <a href="${crearEnlaceWhatsApp(negocio.whatsapp, mensaje)}" target="_blank" rel="noopener"
+         class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xl font-bold hover:bg-stone-900 hover:text-white"
+         aria-label="Pedir ${producto} por WhatsApp">+</a>
+    </li>`;
 }
 
 /**
