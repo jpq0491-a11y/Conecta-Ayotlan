@@ -13,7 +13,7 @@
 
 // Tu número de WhatsApp a 10 dígitos (sin +52). Aquí llegan las
 // solicitudes de "¿Tienes un negocio? Regístralo gratis".
-const WHATSAPP_ADMIN = '3910000000';
+const WHATSAPP_ADMIN = '3326352862';
 
 // Clave de país de México para los enlaces de WhatsApp y llamadas.
 const CLAVE_PAIS = '52';
