@@ -1,0 +1,10 @@
+# Carpeta local de Netlify (configuración de tu computadora)
+.netlify
+
+# Dependencias de Node (por si algún día se instalan herramientas)
+node_modules/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini

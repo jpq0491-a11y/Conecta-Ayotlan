@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- El título se cambia desde negocio.js con el nombre del negocio -->
+  <title>Negocio · Conecta Ayotlán</title>
+  <meta name="description" content="Información, horario, ubicación y contacto de un negocio de Ayotlán, Jalisco.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Tipografía -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bg-white text-stone-900 antialiased">
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="sticky top-0 z-30 border-b border-stone-100 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 md:px-6">
+      <a href="index.html" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xl font-bold hover:bg-stone-200" aria-label="Volver al inicio">
+        <span aria-hidden="true">←</span>
+      </a>
+      <a href="index.html" class="flex items-center gap-2" aria-label="Conecta Ayotlán, ir al inicio">
+        <img src="img/favicon.svg" alt="" width="32" height="32" class="h-8 w-8">
+        <span class="text-lg font-extrabold tracking-tight">Conecta <span class="text-green-700">Ayotlán</span></span>
+      </a>
+      <a href="index.html#registro" class="ml-auto hidden shrink-0 rounded-full bg-stone-900 px-4 py-2 text-sm font-bold text-white hover:bg-stone-700 sm:inline-block">
+        Registra tu negocio
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================== CONTENIDO =====================
+       negocio.js llena este <main> con la información del negocio
+       según el ?id= de la dirección (ej. negocio.html?id=tacos-el-desvelado) -->
+  <main id="detalle" class="mx-auto max-w-6xl px-4 pb-28 pt-0 md:px-6 md:pb-12 md:pt-6" aria-live="polite">
+    <!-- Esqueleto mientras carga -->
+    <div class="animate-pulse" aria-hidden="true">
+      <div class="-mx-4 aspect-[16/9] bg-stone-100 md:mx-0 md:aspect-[21/8] md:rounded-3xl"></div>
+      <div class="mt-5 h-4 w-32 rounded bg-stone-100"></div>
+      <div class="mt-3 h-8 w-64 rounded bg-stone-100"></div>
+      <div class="mt-3 h-4 w-48 rounded bg-stone-100"></div>
+    </div>
+    <p class="sr-only">Cargando información…</p>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-stone-100 bg-stone-50">
+    <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-stone-600 md:px-6">
+      <p><span class="font-extrabold text-stone-900">Conecta Ayotlán</span> · Todo Ayotlán en un solo lugar</p>
+      <p class="mt-1">¿Ves algún dato incorrecto? Avísanos por WhatsApp.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/negocio.js"></script>
+</body>
+</html>

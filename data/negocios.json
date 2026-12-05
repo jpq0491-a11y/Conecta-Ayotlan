@@ -1,0 +1,178 @@
+[
+  {
+    "id": "ferreteria-relco",
+    "nombre": "Ferretería Relco",
+    "categoria": "tiendas",
+    "subcategoria": "Ferretería",
+    "descripcion": "Venta de herramientas y materiales para construcción. Soldadura y gases INFRA, tablaroca Panel Rey, concreto estampado Sicone, adhesivos ADE 1000 y herramienta Truper. Tubos de concreto exclusivos de Relco.",
+    "telefono": "3459183124",
+    "whatsapp": "3481061944",
+    "direccion": "González Gallo #309, Ayotlán, Jal.",
+    "lat": 20.5239078,
+    "lng": -102.3266741,
+    "logo": "img/ferreteria_relco/logo.jpg",
+    "fotos": ["img/ferreteria_relco/fondo.jpg"],
+    "aDomicilio": true,
+    "urgencias": false,
+    "destacado": true,
+    "horario": {
+      "lunes": { "abre": "07:00", "cierra": "17:30" },
+      "martes": { "abre": "07:00", "cierra": "17:30" },
+      "miercoles": { "abre": "07:00", "cierra": "17:30" },
+      "jueves": { "abre": "07:00", "cierra": "17:30" },
+      "viernes": { "abre": "07:00", "cierra": "17:30" },
+      "sabado": { "abre": "07:00", "cierra": "15:00" },
+      "domingo": { "abre": "09:00", "cierra": "13:00" }
+    },
+    "catalogo": [
+      {
+        "grupo": "Soldadura y gases",
+        "portada": "img/ferreteria_relco/productos/soldadura/portada.webp",
+        "productos": [
+          {
+            "nombre": "Oxígeno industrial y CO₂",
+            "foto": "img/ferreteria_relco/productos/soldadura/oxigeno-co2.webp"
+          },
+          {
+            "nombre": "Soldadura a granel o por caja",
+            "foto": "img/ferreteria_relco/productos/soldadura/soldadura-granel.webp"
+          },
+          {
+            "nombre": "Soldaduras especiales",
+            "foto": "img/ferreteria_relco/productos/soldadura/soldaduras-especiales.webp"
+          },
+          {
+            "nombre": "Inversores para soldar",
+            "foto": "img/ferreteria_relco/productos/soldadura/inversores.webp"
+          }
+        ]
+      },
+      {
+        "grupo": "Tubos de concreto",
+        "portada": "img/ferreteria_relco/productos/tubos-concreto/portada.webp",
+        "productos": [
+          {
+            "nombre": "Tubos de concreto de 6\" a 24\"",
+            "foto": "img/ferreteria_relco/productos/tubos-concreto/tubos-6-a-24.webp"
+          },
+          {
+            "nombre": "Tubos de concreto con criba de 30\" a 72\"",
+            "foto": "img/ferreteria_relco/productos/tubos-concreto/tubos-criba-30-a-72.webp"
+          }
+        ]
+      },
+      {
+        "grupo": "Tablaroca",
+        "portada": "img/ferreteria_relco/productos/tablaroca/portada.webp",
+        "productos": [
+          {
+            "nombre": "Tablaroca Light Rey",
+            "foto": "img/ferreteria_relco/productos/tablaroca/tablaroca-light-rey.webp"
+          },
+          {
+            "nombre": "Poste para tablaroca",
+            "foto": "img/ferreteria_relco/productos/tablaroca/poste-tablaroca.webp"
+          },
+          {
+            "nombre": "Canal para tablaroca",
+            "foto": "img/ferreteria_relco/productos/tablaroca/canal-tablaroca.webp"
+          },
+          {
+            "nombre": "Canal listón",
+            "foto": "img/ferreteria_relco/productos/tablaroca/canal-liston.webp"
+          },
+          {
+            "nombre": "Ready Mix Plus",
+            "foto": "img/ferreteria_relco/productos/tablaroca/ready-mix-plus.webp"
+          }
+        ]
+      },
+      {
+        "grupo": "Concreto estampado",
+        "portada": "img/ferreteria_relco/productos/concreto-estampado/portada.webp",
+        "productos": [
+          {
+            "nombre": "Renta de moldes para concreto estampado",
+            "foto": "img/ferreteria_relco/productos/concreto-estampado/renta-moldes.webp"
+          },
+          {
+            "nombre": "Desmoldante",
+            "foto": "img/ferreteria_relco/productos/concreto-estampado/desmoldante.webp"
+          },
+          {
+            "nombre": "Endurecedor (varios colores)",
+            "foto": "img/ferreteria_relco/productos/concreto-estampado/endurecedor.webp"
+          },
+          {
+            "nombre": "Barniz para concreto",
+            "foto": "img/ferreteria_relco/productos/concreto-estampado/barniz-concreto.webp"
+          },
+          {
+            "nombre": "Material para color estampado",
+            "foto": "img/ferreteria_relco/productos/concreto-estampado/material-color.webp"
+          }
+        ]
+      },
+      {
+        "grupo": "Herramienta",
+        "portada": "img/ferreteria_relco/productos/herramienta/portada.webp",
+        "productos": [
+          {
+            "nombre": "Llana de magnesio 48\"",
+            "foto": "img/ferreteria_relco/productos/herramienta/llana-magnesio-48.webp"
+          },
+          {
+            "nombre": "Llana avión 36\" / 24\"",
+            "foto": "img/ferreteria_relco/productos/herramienta/llana-avion.webp"
+          },
+          {
+            "nombre": "Flota de aluminio",
+            "foto": "img/ferreteria_relco/productos/herramienta/flota-aluminio.webp"
+          },
+          {
+            "nombre": "Flotas Truper",
+            "foto": "img/ferreteria_relco/productos/herramienta/flotas-truper.webp"
+          },
+          {
+            "nombre": "Pisón 10x10 y 8x8",
+            "foto": "img/ferreteria_relco/productos/herramienta/pison.webp"
+          },
+          {
+            "nombre": "Cucharas Truper",
+            "foto": "img/ferreteria_relco/productos/herramienta/cucharas-truper.webp"
+          },
+          {
+            "nombre": "Carretillas Truper",
+            "foto": "img/ferreteria_relco/productos/herramienta/carretillas-truper.webp"
+          },
+          {
+            "nombre": "Palas Truper",
+            "foto": "img/ferreteria_relco/productos/herramienta/palas-truper.webp"
+          }
+        ]
+      },
+      {
+        "grupo": "Adhesivos para piso y azulejo",
+        "portada": "img/ferreteria_relco/productos/adhesivos/portada.webp",
+        "productos": [
+          {
+            "nombre": "Pegapiso ADE 1000",
+            "foto": "img/ferreteria_relco/productos/adhesivos/pegapiso.webp"
+          },
+          {
+            "nombre": "Pegazulejo ADE 1000",
+            "foto": "img/ferreteria_relco/productos/adhesivos/pegazulejo.webp"
+          },
+          {
+            "nombre": "Adhesivo porcelánico ADE 1000",
+            "foto": "img/ferreteria_relco/productos/adhesivos/porcelanico.webp"
+          },
+          {
+            "nombre": "Piso sobre piso ADE 1000",
+            "foto": "img/ferreteria_relco/productos/adhesivos/piso-sobre-piso.webp"
+          }
+        ]
+      }
+    ]
+  }
+]

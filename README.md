@@ -1,0 +1,202 @@
+# 📍 Conecta Ayotlán
+
+**Todo Ayotlán en un solo lugar.**
+
+Conecta Ayotlán es un directorio web de negocios y servicios de Ayotlán, Jalisco. Su meta es que cualquier persona del pueblo pueda entrar desde su celular, encontrar rápido qué comer, un doctor, un veterinario o cualquier otro servicio, y contactarlo por WhatsApp con un solo toque.
+
+Esta es la **Fase 1**: una página estática sin usuarios ni base de datos. Los negocios se guardan en un archivo JSON.
+
+---
+
+## ✨ Qué incluye
+
+- Buscador por nombre, categoría o palabra clave ("tacos", "dentista", "pozole"…). No importan los acentos.
+- Botón **"¿Qué se te antoja hoy?"**, que muestra solo la comida abierta en este momento.
+- 9 categorías: Comida, Salud, Mascotas, Oficios, Belleza, Tiendas, Eventos, Transporte y Educación.
+- Sección de **Urgencias** con botón para llamar.
+- Etiqueta "Abierto ahora" o "Cerrado" calculada con la hora actual. Funciona con horarios que pasan de la medianoche (ej. tacos de 7 p.m. a 2 a.m.).
+- Página de detalle con portada, logo, horario por día, mapa de Google Maps, menú o precios, y botones de WhatsApp, llamar y "Cómo llegar".
+- Botón para que los negocios pidan su registro gratis por WhatsApp.
+
+## 🧰 Tecnologías
+
+- HTML + [Tailwind CSS](https://tailwindcss.com) (vía CDN)
+- JavaScript puro, sin frameworks
+- Google Maps incrustado para los mapas (no necesita clave de API)
+
+## 📁 Estructura
+
+```
+├── index.html          Página principal
+├── negocio.html        Detalle de un negocio (negocio.html?id=...)
+├── css/estilos.css     Estilos extra que Tailwind no cubre
+├── js/utils.js         Configuración y funciones compartidas (horarios, WhatsApp, carga de datos)
+├── js/app.js           Lógica de la página principal
+├── js/negocio.js       Lógica de la página de detalle
+├── data/negocios.json  Lista de negocios
+├── img/                Placeholders SVG por categoría y una carpeta por negocio (img/ferreteria_relco/…)
+└── serve.json          Configuración para probar con `npx serve`
+```
+
+---
+
+## 🚀 Cómo correrlo en tu computadora
+
+> ⚠️ Si abres `index.html` con doble clic, **no van a aparecer los negocios**. Por seguridad, el navegador no deja leer `negocios.json` desde una página abierta como archivo (`file://`). Necesitas un servidor local; cualquiera de estas dos opciones sirve.
+
+### Opción A: Live Server (VS Code)
+
+1. Abre la carpeta del proyecto en VS Code.
+2. Instala la extensión **Live Server** (de Ritwick Dey) desde el panel de extensiones.
+3. Haz clic derecho sobre `index.html` y elige **"Open with Live Server"**.
+4. Se abrirá en `http://127.0.0.1:5500`. Cada vez que guardes un archivo, la página se recarga sola.
+
+### Opción B: `npx serve` (necesita Node.js)
+
+```bash
+npx serve
+```
+
+Abre la dirección que aparece (normalmente `http://localhost:3000`).
+
+> El archivo `serve.json` evita que `serve` quite el `.html` de las direcciones, porque al hacerlo se perdería el `?id=` de la página de detalle.
+
+### Ver cómo se ve en celular
+
+- En Chrome o Edge presiona `F12` y luego el ícono de celular (o `Ctrl + Shift + M`).
+- Para probar en tu celular real, conéctalo a la misma red Wi-Fi y abre la dirección **Network** que muestra `npx serve` (algo como `http://192.168.1.50:3000`).
+
+---
+
+## ➕ Cómo agregar un negocio
+
+Solo hay que **agregar un objeto al arreglo** de `data/negocios.json`. Copia uno existente, pégalo al final (no olvides la coma `,` entre objetos) y cambia los datos:
+
+```json
+{
+  "id": "nieves-la-michoacana-demo",
+  "nombre": "Nieves La Michoacana Demo",
+  "categoria": "comida",
+  "subcategoria": "Nieves y paletas",
+  "descripcion": "Nieves de garrafa, paletas de agua y de leche, aguas frescas.",
+  "telefono": "3910000016",
+  "whatsapp": "3910000016",
+  "direccion": "Calle Ejemplo #1, Centro, Ayotlán, Jal.",
+  "lat": 20.5330,
+  "lng": -102.3360,
+  "logo": "img/nieves_la_michoacana/logo.jpg",
+  "fotos": ["img/nieves_la_michoacana/fondo.jpg", "img/nieves_la_michoacana/local.jpg"],
+  "aDomicilio": false,
+  "urgencias": false,
+  "destacado": false,
+  "horario": {
+    "lunes":     { "abre": "11:00", "cierra": "21:00" },
+    "martes":    { "abre": "11:00", "cierra": "21:00" },
+    "miercoles": { "abre": "11:00", "cierra": "21:00" },
+    "jueves":    { "abre": "11:00", "cierra": "21:00" },
+    "viernes":   { "abre": "11:00", "cierra": "22:00" },
+    "sabado":    { "abre": "11:00", "cierra": "22:00" },
+    "domingo":   null
+  },
+  "menu": [
+    { "producto": "Nieve sencilla", "precio": 30 },
+    { "producto": "Paleta de agua", "precio": 20 }
+  ]
+}
+```
+
+### Reglas de cada campo
+
+| Campo | Qué poner |
+|---|---|
+| `id` | Texto único, en minúsculas, sin espacios ni acentos (se usa en la dirección: `negocio.html?id=...`). |
+| `categoria` | Una de estas: `comida`, `salud`, `mascotas`, `oficios`, `belleza`, `tiendas`, `eventos`, `transporte`, `educacion`. |
+| `telefono` / `whatsapp` | 10 dígitos, sin +52 (se agrega solo). |
+| `lat` / `lng` | Coordenadas. En Google Maps, haz clic derecho sobre el lugar y copia los números que aparecen. |
+| `logo` | Opcional. Imagen cuadrada del logo; se muestra en un círculo junto al nombre. |
+| `fotos` | Lista de rutas de imágenes. La primera es la portada (tarjeta y página del negocio). |
+| `aDomicilio` | `true` si hace envíos o va a domicilio. |
+| `urgencias` | `true` para que aparezca en la sección de Urgencias. |
+| `destacado` | `true` para que aparezca primero en el listado. |
+| `horario` | Un objeto por día **sin acentos** (`miercoles`, `sabado`) con `abre` y `cierra` en formato 24 h. `null` si ese día no abre. |
+| `menu` | Opcional. Lista de `{ "producto", "precio" }`. |
+| `catalogo` | Opcional (ideal para tiendas). Productos con foto agrupados; ver abajo. |
+
+**Casos especiales de horario:**
+
+- **Pasa de la medianoche:** `{ "abre": "19:00", "cierra": "02:00" }`. El sitio entiende que cierra a las 2 a.m. del día siguiente.
+- **Abierto 24 horas:** `{ "abre": "00:00", "cierra": "24:00" }`.
+
+**Catálogo de productos con foto** (como el de Ferretería Relco): se muestra como una sección "Productos" con un filtro por grupo; cada foto se abre en grande y tiene un botón + para preguntar por WhatsApp.
+
+```json
+"catalogo": [
+  {
+    "grupo": "Tablaroca",
+    "portada": "img/ferreteria_relco/productos/tablaroca/portada.webp",
+    "productos": [
+      { "nombre": "Poste para tablaroca", "foto": "img/ferreteria_relco/productos/tablaroca/poste-tablaroca.webp", "precio": 85 }
+    ]
+  }
+]
+```
+
+`portada` (imagen pequeña del filtro) y `precio` son opcionales. Las fotos van en `img/<negocio>/productos/<grupo>/`.
+
+**Carpeta de fotos:** cada negocio tiene su propia carpeta dentro de `img/` (ej. `img/ferreteria_relco/`) con su `logo` y sus fotos.
+
+**Consejos para las fotos:** usa formato `.webp` o `.jpg` de unos **800 px de ancho** y menos de 150 KB para que carguen rápido con internet lento. Puedes comprimirlas gratis en [squoosh.app](https://squoosh.app).
+
+> 💡 Si después de editar el JSON no aparece nada, seguramente hay un error de formato (una coma de más o de menos). Pega el contenido en [jsonlint.com](https://jsonlint.com) para encontrarlo.
+
+### Cambiar tu número de WhatsApp
+
+En `js/utils.js`, al inicio, cambia:
+
+```js
+const WHATSAPP_ADMIN = '3910000000';
+```
+
+Ahí también puedes cambiar los mensajes prellenados y la lista de categorías.
+
+---
+
+## 🌐 Cómo subirlo a Netlify (gratis)
+
+### Opción rápida: arrastrar y soltar
+
+1. Crea una cuenta en [netlify.com](https://www.netlify.com).
+2. Ve a **Sites → Add new site → Deploy manually**.
+3. Arrastra la carpeta completa del proyecto a la página.
+4. En unos segundos tendrás una dirección como `https://algo-raro.netlify.app`. Puedes cambiarla en **Site configuration → Change site name** (ej. `conecta-ayotlan.netlify.app`).
+
+Para actualizarlo, ve a la pestaña **Deploys** y vuelve a arrastrar la carpeta.
+
+### Opción recomendada: conectarlo a GitHub
+
+1. Sube el proyecto a un repositorio de GitHub.
+2. En Netlify: **Add new site → Import an existing project → GitHub** y elige el repositorio.
+3. Deja vacío el *build command* y pon `.` como *publish directory*.
+4. Listo: cada vez que hagas `git push`, el sitio se actualiza solo.
+
+> En **Vercel** el proceso es casi igual: *Add New → Project*, importa el repositorio y en *Framework Preset* elige **Other**.
+
+---
+
+## 🗺️ Siguientes fases
+
+### Fase 2: Supabase, usuarios y comunidad
+- Mover los negocios a una base de datos en [Supabase](https://supabase.com). El código ya está preparado: solo hay que cambiar la función `cargarNegocios()` en `js/utils.js` (ahí viene un ejemplo comentado).
+- **Usuarios**: registro e inicio de sesión (correo o Google).
+- **Reseñas** y calificaciones de estrellas por negocio.
+- **Publicaciones**: que los negocios compartan promociones, menú del día o avisos ("hoy hay pozole").
+- **Favoritos**: guardar tus negocios preferidos.
+- Panel para que cada dueño edite su propio negocio y horario.
+
+### Fase 3: Next.js y PWA
+- Migrar a **Next.js** para tener mejor rendimiento, SEO (que Google muestre cada negocio) y Tailwind compilado (mucho más ligero que el CDN).
+- Convertirlo en **PWA**: que se pueda "instalar" en el celular como app, funcione con mala señal y mande notificaciones de promociones.
+
+---
+
+Hecho con 💚🧡 para Ayotlán, Jalisco.
