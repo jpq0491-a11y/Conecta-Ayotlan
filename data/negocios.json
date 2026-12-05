@@ -174,5 +174,37 @@
         ]
       }
     ]
+  },
+  {
+    "id": "mahe-spa-beauty",
+    "nombre": "Mahe SPA - BEAUTY",
+    "categoria": "belleza",
+    "subcategoria": "Spa y tratamientos faciales",
+    "descripcion": "Spa de belleza con servicios faciales: limpieza e hidratación profunda, tratamientos calmante, despigmentante, anti-acné, reafirmante y efecto botox, y dermapen (microneedling).",
+    "telefono": "3487892581",
+    "whatsapp": "3487892581",
+    "logo": "img/mahe_spa_beauty/logo.webp",
+    "fotos": ["img/mahe_spa_beauty/fondo.webp"],
+    "aDomicilio": false,
+    "urgencias": false,
+    "destacado": false,
+    "menu": [
+      { "producto": "Limpieza facial profunda" },
+      { "producto": "Hidratación profunda" },
+      { "producto": "Tratamiento calmante" },
+      { "producto": "Tratamiento despigmentante" },
+      { "producto": "Control anti-acné" },
+      { "producto": "Tratamiento reafirmante (rejuvenecimiento)" },
+      { "producto": "Tratamiento efecto botox" },
+      { "producto": "Dermapen (microneedling)" }
+    ],
+    "catalogo": [
+      {
+        "grupo": "Servicios faciales",
+        "productos": [
+          { "nombre": "Servicios faciales (lista completa)", "foto": "img/mahe_spa_beauty/productos/servicios-faciales.webp" }
+        ]
+      }
+    ]
   }
 ]

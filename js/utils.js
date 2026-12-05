@@ -216,6 +216,21 @@ function formatearHora(hora) {
 }
 
 /**
+ * ¿El negocio tiene horario registrado? (al menos un día con horas)
+ * Si no tiene, en pantalla se invita a preguntar por WhatsApp.
+ */
+function tieneHorario(negocio) {
+  return Boolean(negocio.horario) && Object.values(negocio.horario).some(Boolean);
+}
+
+/**
+ * ¿El negocio tiene ubicación en el mapa?
+ */
+function tieneUbicacion(negocio) {
+  return typeof negocio.lat === 'number' && typeof negocio.lng === 'number';
+}
+
+/**
  * ¿Este turno es de 24 horas?
  */
 function esTurno24Horas(turno) {
@@ -382,6 +397,11 @@ const ICONO_WHATSAPP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden
  * o "Cerrado · Abre hoy a las 7:00 p.m."
  */
 function crearLineaEstado(negocio) {
+  // Sin horario registrado no decimos "Cerrado": invitamos a preguntar.
+  if (!tieneHorario(negocio)) {
+    return '<span class="inline-flex items-center gap-1.5 text-sm text-stone-500">'
+         + '<span aria-hidden="true">🕑</span>Pregunta su horario por WhatsApp</span>';
+  }
   const abierto = estaAbierto(negocio);
   const colorPunto = abierto ? 'bg-green-600' : 'bg-stone-400';
   const colorTexto = abierto ? 'text-green-700' : 'text-stone-600';

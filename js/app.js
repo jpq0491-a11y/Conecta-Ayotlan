@@ -144,7 +144,7 @@ function crearTarjetaNegocio(negocio) {
   const foto = (negocio.fotos && negocio.fotos[0]) || IMAGEN_RESPALDO;
   const urlDetalle = 'negocio.html?id=' + encodeURIComponent(negocio.id);
   const nombre = escaparHTML(negocio.nombre);
-  const cerrado = !estaAbierto(negocio);
+  const cerrado = tieneHorario(negocio) && !estaAbierto(negocio); // foto apagada solo si sabemos que cerró
 
   const etiquetas = [
     negocio.destacado ? crearPildora('⭐', 'Destacado', 'bg-orange-500 text-stone-950 shadow') : '',

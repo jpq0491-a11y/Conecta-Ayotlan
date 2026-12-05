@@ -99,7 +99,7 @@ function crearUrlComoLlegar(negocio) {
  */
 function crearBotonesContacto(negocio, conComoLlegar = false) {
   const nombre = escaparHTML(negocio.nombre);
-  const comoLlegar = conComoLlegar ? `
+  const comoLlegar = conComoLlegar && tieneUbicacion(negocio) ? `
     <a href="${crearUrlComoLlegar(negocio)}" target="_blank" rel="noopener"
        class="boton-tactil flex items-center justify-center gap-2 rounded-full bg-stone-100 px-5 font-bold hover:bg-stone-200">
       <span aria-hidden="true">🧭</span> Cómo llegar
@@ -137,7 +137,9 @@ function crearDescripcion(negocio) {
 function crearMenu(negocio) {
   if (!negocio.menu || negocio.menu.length === 0) return '';
 
-  const titulo = negocio.categoria === 'comida' ? 'Menú' : 'Precios';
+  // Título: "Menú" para comida; "Servicios" si nada tiene precio; si no, "Precios".
+  const conPrecios = negocio.menu.some(item => item.precio != null);
+  const titulo = negocio.categoria === 'comida' ? 'Menú' : conPrecios ? 'Precios' : 'Servicios';
   const tarjetas = negocio.menu.map(item => {
     const producto = escaparHTML(item.producto);
     const mensaje = MENSAJE_CLIENTE + '. Me interesa: ' + item.producto;
@@ -145,7 +147,7 @@ function crearMenu(negocio) {
       <li class="flex items-center justify-between gap-3 rounded-2xl border border-stone-200 p-4">
         <div class="min-w-0">
           <p class="font-bold leading-snug">${producto}</p>
-          <p class="mt-0.5 text-sm font-medium text-stone-500">${formatearPrecio(item.precio)}</p>
+          <p class="mt-0.5 text-sm font-medium text-stone-500">${item.precio != null ? formatearPrecio(item.precio) : 'Pregunta el precio'}</p>
         </div>
         <a href="${crearEnlaceWhatsApp(negocio.whatsapp, mensaje)}" target="_blank" rel="noopener"
            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xl font-bold hover:bg-stone-900 hover:text-white"
@@ -158,7 +160,7 @@ function crearMenu(negocio) {
       <h2 class="text-xl font-extrabold tracking-tight">${titulo}</h2>
       <p class="text-sm text-stone-500">Toca + para pedir o preguntar por WhatsApp</p>
       <ul class="mt-4 grid gap-3 sm:grid-cols-2">${tarjetas}</ul>
-      <p class="mt-3 text-xs text-stone-500">Precios de referencia, pueden cambiar. Confirma con el negocio.</p>
+      ${conPrecios ? '<p class="mt-3 text-xs text-stone-500">Precios de referencia, pueden cambiar. Confirma con el negocio.</p>' : ''}
     </section>`;
 }
 
@@ -166,6 +168,11 @@ function crearMenu(negocio) {
  * Tabla con el horario de lunes a domingo, con el día de hoy resaltado.
  */
 function crearHorario(negocio) {
+  if (!tieneHorario(negocio)) {
+    return `
+      <h3 class="font-extrabold">Horario</h3>
+      <p class="mt-1 text-sm text-stone-600">Horario por confirmar. Pregúntalo por WhatsApp.</p>`;
+  }
   const hoy = obtenerDiaActual();
   const horario = negocio.horario || {};
 
@@ -195,20 +202,27 @@ function crearHorario(negocio) {
  * (en computadora queda fija a la derecha mientras haces scroll).
  */
 function crearTarjetaUbicacion(negocio) {
-  return `
-    <aside class="mt-10 lg:sticky lg:top-24 lg:mt-0 lg:self-start" aria-labelledby="titulo-ubicacion">
-      <div class="overflow-hidden rounded-2xl border border-stone-200">
+  const conMapa = tieneUbicacion(negocio);
+  const mapa = conMapa ? `
         <iframe id="mapa" src="${crearUrlMapaGoogle(negocio)}"
                 class="block w-full border-0 bg-stone-100" loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-                title="Mapa de Google con la ubicación de ${escaparHTML(negocio.nombre)}"></iframe>
-        <div class="p-5">
-          <h2 id="titulo-ubicacion" class="font-extrabold">Ubicación</h2>
-          <p class="mt-1 text-sm text-stone-600">${escaparHTML(negocio.direccion)}</p>
+                title="Mapa de Google con la ubicación de ${escaparHTML(negocio.nombre)}"></iframe>` : '';
+  const comoLlegar = conMapa ? `
           <a href="${crearUrlComoLlegar(negocio)}" target="_blank" rel="noopener"
              class="mt-2 inline-flex items-center gap-1 text-sm font-bold text-green-700 hover:underline">
             Cómo llegar <span aria-hidden="true">→</span>
-          </a>
+          </a>` : '';
+  const direccion = negocio.direccion ? escaparHTML(negocio.direccion) : 'Dirección por confirmar. Pregúntala por WhatsApp.';
+
+  return `
+    <aside class="mt-10 lg:sticky lg:top-24 lg:mt-0 lg:self-start" aria-labelledby="titulo-ubicacion">
+      <div class="overflow-hidden rounded-2xl border border-stone-200">
+        ${mapa}
+        <div class="p-5">
+          <h2 id="titulo-ubicacion" class="font-extrabold">Ubicación</h2>
+          <p class="mt-1 text-sm text-stone-600">${direccion}</p>
+          ${comoLlegar}
           <hr class="my-4 border-stone-200">
           ${crearHorario(negocio)}
         </div>
@@ -316,9 +330,10 @@ function crearCatalogo(negocio) {
 
   return `
     <section class="mt-10" aria-labelledby="titulo-productos">
-      <h2 id="titulo-productos" class="text-xl font-extrabold tracking-tight">Productos</h2>
+      <h2 id="titulo-productos" class="text-xl font-extrabold tracking-tight">${negocio.catalogo.length > 1 ? 'Productos' : escaparHTML(negocio.catalogo[0].grupo)}</h2>
       <p class="text-sm text-stone-500">Toca una foto para verla en grande, o + para preguntar por WhatsApp</p>
-      <div id="chips-grupos" class="sin-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0"
+      <!-- Los chips solo se muestran si hay más de un grupo -->
+      <div id="chips-grupos" class="sin-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0 ${negocio.catalogo.length > 1 ? '' : 'hidden'}"
            role="group" aria-label="Filtrar productos por tipo">${chips}</div>
       <ul id="lista-productos" class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">${tarjetas}</ul>
     </section>`;
