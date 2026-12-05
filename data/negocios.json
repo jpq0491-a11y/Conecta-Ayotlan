@@ -180,7 +180,7 @@
     "nombre": "Mahe SPA - BEAUTY",
     "categoria": "belleza",
     "subcategoria": "Spa, tratamientos faciales y corporales",
-    "descripcion": "Este es tu momento. Tu pausa. Tu lugar. 🤍\n\nAquí encontrarás tranquilidad, calidad y confianza. Trabajamos con técnicas profesionales en un espacio pensado para desconectar y relajarte, donde tu bienestar y tu seguridad son siempre lo más importante. 🫰🏽",
+    "descripcion": "Aquí encontrarás tranquilidad, calidad y confianza.\nTrabajamos con técnicas profesionales en un espacio pensado para desconectar y relajarte, donde tu bienestar y tu seguridad son siempre lo más importante. 🫰🏽\n\nEste es tu momento. Tu pausa. Tu lugar. 🤍",
     "telefono": "3487892581",
     "whatsapp": "3487892581",
     "logo": "img/mahe_spa_beauty/logo.webp",
@@ -194,7 +194,7 @@
       "miercoles": { "abre": "10:00", "cierra": "19:00" },
       "jueves": { "abre": "10:00", "cierra": "19:00" },
       "viernes": { "abre": "10:00", "cierra": "19:00" },
-      "sabado": { "abre": "10:00", "cierra": "19:00" },
+      "sabado": { "abre": "10:00", "cierra": "15:00" },
       "domingo": null
     },
     "menu": [
