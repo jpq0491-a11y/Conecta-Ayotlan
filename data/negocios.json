@@ -333,7 +333,7 @@
     "fotos": ["img/pizza_lachos/fondo.webp", "img/pizza_lachos/horario.webp"],
     "facebook": "https://www.facebook.com/LachospizzaAyo",
     "instagram": "https://www.instagram.com/lachospizzaayo/",
-    "aDomicilio": false,
+    "aDomicilio": true,
     "urgencias": false,
     "destacado": false,
     "horario": { "lunes": null, "martes": { "abre": "11:00", "cierra": "22:00" }, "miercoles": { "abre": "11:00", "cierra": "22:00" }, "jueves": { "abre": "11:00", "cierra": "22:00" }, "viernes": { "abre": "11:00", "cierra": "22:00" }, "sabado": { "abre": "11:00", "cierra": "22:00" }, "domingo": { "abre": "11:00", "cierra": "22:00" } }
