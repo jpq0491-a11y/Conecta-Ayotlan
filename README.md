@@ -36,7 +36,6 @@ Esta es la **Fase 1**: una página estática sin usuarios ni base de datos. Los 
 ├── data/negocios.json  Lista de negocios
 ├── img/                Placeholders SVG por categoría y una carpeta por negocio (img/ferreteria_relco/…)
 ├── serve.json          Configuración para probar con `npx serve`
-├── netlify.toml        Configuración de Netlify (sitemap y redirección al dominio)
 ├── robots.txt          Indica a Google dónde está el mapa del sitio
 └── scripts/generar-sitemap.js   Crea sitemap.xml en cada deploy
 ```
@@ -167,50 +166,20 @@ Ahí también puedes cambiar los mensajes prellenados y la lista de categorías.
 
 ---
 
-## 🌐 Cómo subirlo a Netlify (gratis)
+## 🌐 Dónde vive el sitio (Cloudflare Pages, gratis)
 
-### Opción rápida: arrastrar y soltar
+- El sitio vive en **https://www.conecta-ayotlan.com**, publicado con **Cloudflare Pages** (proyecto `conecta-ayotlan`, conectado a GitHub).
+- Para publicar cambios: `git add -A`, `git commit -m "..."` y `git push`. Cloudflare publica solo en 1–2 minutos.
+- Configuración del proyecto en Cloudflare: *Build command* `node scripts/generar-sitemap.js`, *Build output directory* `/`.
+- En cada publicación se genera `sitemap.xml` con una página por negocio. No hay que editarlo a mano.
+- Las páginas de negocio usan direcciones limpias: `/negocio?id=...`. Los enlaces viejos `negocio.html?id=...` redirigen solos.
 
-1. Crea una cuenta en [netlify.com](https://www.netlify.com).
-2. Ve a **Sites → Add new site → Deploy manually**.
-3. Arrastra la carpeta completa del proyecto a la página.
-4. En unos segundos tendrás una dirección como `https://algo-raro.netlify.app`. Puedes cambiarla en **Site configuration → Change site name** (ej. `conecta-ayotlan.netlify.app`).
-
-Para actualizarlo, ve a la pestaña **Deploys** y vuelve a arrastrar la carpeta.
-
-### Opción recomendada: conectarlo a GitHub
-
-1. Sube el proyecto a un repositorio de GitHub.
-2. En Netlify: **Add new site → Import an existing project → GitHub** y elige el repositorio.
-3. Deja vacío el *build command* y pon `.` como *publish directory*.
-4. Listo: cada vez que hagas `git push`, el sitio se actualiza solo.
-
-> En **Vercel** el proceso es casi igual: *Add New → Project*, importa el repositorio y en *Framework Preset* elige **Other**.
-
----
-
-## 🔎 Dominio y Google
-
-- El sitio vive en **https://conecta-ayotlan.com** (la dirección de Netlify redirige ahí).
-- En cada deploy, Netlify ejecuta `scripts/generar-sitemap.js`, que crea `sitemap.xml` con una página por negocio. No hay que editarlo a mano: al agregar un negocio al JSON, aparece solo.
-- El mapa del sitio está dado de alta en Google Search Console: `https://conecta-ayotlan.com/sitemap.xml`.
-- Para publicar cambios: `git add -A`, `git commit -m "..."` y `git push`. Netlify publica solo.
-
----
-
-## 🗺️ Siguientes fases
-
-### Fase 2: Supabase, usuarios y comunidad
-- Mover los negocios a una base de datos en [Supabase](https://supabase.com). El código ya está preparado: solo hay que cambiar la función `cargarNegocios()` en `js/utils.js` (ahí viene un ejemplo comentado).
-- **Usuarios**: registro e inicio de sesión (correo o Google).
-- **Reseñas** y calificaciones de estrellas por negocio.
-- **Publicaciones**: que los negocios compartan promociones, menú del día o avisos ("hoy hay pozole").
-- **Favoritos**: guardar tus negocios preferidos.
-- Panel para que cada dueño edite su propio negocio y horario.
-
-### Fase 3: Next.js y PWA
-- Migrar a **Next.js** para tener mejor rendimiento, SEO (que Google muestre cada negocio) y Tailwind compilado (mucho más ligero que el CDN).
-- Convertirlo en **PWA**: que se pueda "instalar" en el celular como app, funcione con mala señal y mande notificaciones de promociones.
+### El dominio
+- `conecta-ayotlan.com` se compró en Netlify, así que su DNS se administra en Netlify (**Domains → conecta-ayotlan.com → DNS records**).
+- El registro `www` es un CNAME a `conecta-ayotlan.pages.dev`.
+- `conecta-ayotlan.com` (sin www) y `conecta-ayotlan.netlify.app` siguen en Netlify solo para redirigir a www. Las publicaciones automáticas de Netlify están detenidas; **no las reactives**, porque reemplazarían esa redirección.
+- No borres el registro TXT `google-site-verification`: es el que mantiene verificado el sitio en Google Search Console.
+- Mapa del sitio en Search Console: `https://www.conecta-ayotlan.com/sitemap.xml`.
 
 ---
 
