@@ -1,0 +1,5 @@
+# Permitimos que todos los buscadores revisen el sitio
+User-agent: *
+Allow: /
+
+Sitemap: https://conecta-ayotlan.com/sitemap.xml

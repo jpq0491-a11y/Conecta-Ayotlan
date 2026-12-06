@@ -476,8 +476,22 @@ function crearUrlMapaGoogle(negocio) {
    INICIO
    ============================================================= */
 
+/**
+ * Ajusta la dirección oficial (canonical) y la descripción de la página
+ * con los datos del negocio, para que Google muestre bien cada uno.
+ */
+function actualizarEtiquetasSEO(negocio) {
+  const url = 'https://conecta-ayotlan.com/negocio.html?id=' + encodeURIComponent(negocio.id);
+  const descripcion = negocio.nombre + ' en Ayotlán, Jalisco. ' + negocio.subcategoria + '. Horario, servicios y contacto por WhatsApp.';
+  document.querySelector('link[rel="canonical"]').href = url;
+  document.querySelector('meta[name="description"]').content = descripcion;
+  document.querySelector('meta[property="og:url"]').content = url;
+  document.querySelector('meta[property="og:title"]').content = negocio.nombre + ' · Conecta Ayotlán';
+}
+
 function pintarNegocio(negocio) {
   document.title = negocio.nombre + ' · Conecta Ayotlán';
+  actualizarEtiquetasSEO(negocio);
 
   contenedorDetalle.innerHTML = `
     ${crearGaleria(negocio)}
