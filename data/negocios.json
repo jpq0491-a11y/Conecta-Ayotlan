@@ -218,5 +218,31 @@
         ]
       }
     ]
+  },
+  {
+    "id": "servicios-juridicos-falcon",
+    "nombre": "Servicios Integrales Jurídicos Falcón",
+    "categoria": "profesionales",
+    "subcategoria": "Abogado y asesoría legal",
+    "descripcion": "Brinda servicios de asesoría y atención jurídica para apoyar a sus clientes en la resolución de asuntos legales.",
+    "telefono": "3459183211",
+    "whatsapp": "3481515231",
+    "direccion": "Calle Ignacio Allende #237, esquina con Carrisillo, a un costado del estadio Chino Rivas, Ayotlán, Jal.",
+    "lat": 20.5357922,
+    "lng": -102.3284183,
+    "logo": "img/servicios_juridicos_falcon/logo.webp",
+    "fotos": ["img/servicios_juridicos_falcon/fondo.webp"],
+    "aDomicilio": false,
+    "urgencias": false,
+    "destacado": false,
+    "horario": {
+      "lunes": [{ "abre": "09:00", "cierra": "15:00" }, { "abre": "16:00", "cierra": "19:00" }],
+      "martes": [{ "abre": "09:00", "cierra": "15:00" }, { "abre": "16:00", "cierra": "19:00" }],
+      "miercoles": [{ "abre": "09:00", "cierra": "15:00" }, { "abre": "16:00", "cierra": "19:00" }],
+      "jueves": [{ "abre": "09:00", "cierra": "15:00" }, { "abre": "16:00", "cierra": "19:00" }],
+      "viernes": [{ "abre": "09:00", "cierra": "15:00" }, { "abre": "16:00", "cierra": "19:00" }],
+      "sabado": { "abre": "09:00", "cierra": "14:00" },
+      "domingo": null
+    }
   }
 ]

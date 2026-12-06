@@ -245,7 +245,7 @@ function crearBotonCategoria(categoria) {
   const claseTexto = activa ? 'text-stone-900' : 'text-stone-600';
   return `
     <button type="button" data-categoria="${categoria.id}" aria-pressed="${activa}"
-            class="group flex w-[76px] shrink-0 flex-col items-center gap-1.5 rounded-2xl py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900">
+            class="group flex w-[84px] shrink-0 flex-col items-center gap-1.5 rounded-2xl py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900">
       <span class="flex h-14 w-14 items-center justify-center rounded-full text-3xl transition ${claseCirculo}" aria-hidden="true">${categoria.emoji}</span>
       <span class="text-xs font-bold ${claseTexto}">${categoria.nombre}</span>
     </button>`;

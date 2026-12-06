@@ -12,7 +12,7 @@ Esta es la **Fase 1**: una página estática sin usuarios ni base de datos. Los 
 
 - Buscador por nombre, categoría o palabra clave ("tacos", "dentista", "pozole"…). No importan los acentos.
 - Botón **"¿Qué se te antoja hoy?"**, que muestra solo la comida abierta en este momento.
-- 9 categorías: Comida, Salud, Mascotas, Oficios, Belleza, Tiendas, Eventos, Transporte y Educación.
+- 10 categorías: Comida, Salud, Mascotas, Oficios, Belleza, Tiendas, Eventos, Transporte, Educación y Profesionales.
 - Sección de **Urgencias** con botón para llamar.
 - Etiqueta "Abierto ahora" o "Cerrado" calculada con la hora actual. Funciona con horarios que pasan de la medianoche (ej. tacos de 7 p.m. a 2 a.m.).
 - Página de detalle con portada, logo, horario por día, mapa de Google Maps, menú o precios, y botones de WhatsApp, llamar y "Cómo llegar".
@@ -113,7 +113,7 @@ Solo hay que **agregar un objeto al arreglo** de `data/negocios.json`. Copia uno
 | Campo | Qué poner |
 |---|---|
 | `id` | Texto único, en minúsculas, sin espacios ni acentos (se usa en la dirección: `negocio.html?id=...`). |
-| `categoria` | Una de estas: `comida`, `salud`, `mascotas`, `oficios`, `belleza`, `tiendas`, `eventos`, `transporte`, `educacion`. |
+| `categoria` | Una de estas: `comida`, `salud`, `mascotas`, `oficios`, `belleza`, `tiendas`, `eventos`, `transporte`, `educacion`, `profesionales`. |
 | `telefono` / `whatsapp` | 10 dígitos, sin +52 (se agrega solo). |
 | `lat` / `lng` | Coordenadas. En Google Maps, haz clic derecho sobre el lugar y copia los números que aparecen. |
 | `logo` | Opcional. Imagen cuadrada del logo; se muestra en un círculo junto al nombre. |
@@ -129,6 +129,8 @@ Solo hay que **agregar un objeto al arreglo** de `data/negocios.json`. Copia uno
 
 - **Pasa de la medianoche:** `{ "abre": "19:00", "cierra": "02:00" }`. El sitio entiende que cierra a las 2 a.m. del día siguiente.
 - **Abierto 24 horas:** `{ "abre": "00:00", "cierra": "24:00" }`.
+- **Horario partido** (cierra a mediodía): una lista de turnos, ej. `"lunes": [{ "abre": "09:00", "cierra": "15:00" }, { "abre": "16:00", "cierra": "19:00" }]`.
+- **Sin horario conocido:** omite el campo `horario` y la página dirá "Pregunta su horario por WhatsApp".
 
 **Catálogo de productos con foto** (como el de Ferretería Relco): se muestra como una sección "Productos" con un filtro por grupo; cada foto se abre en grande y tiene un botón + para preguntar por WhatsApp.
 

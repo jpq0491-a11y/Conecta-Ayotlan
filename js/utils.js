@@ -45,7 +45,8 @@ const CATEGORIAS = [
   { id: 'tiendas',    nombre: 'Tiendas',    emoji: '🛒' },
   { id: 'eventos',    nombre: 'Eventos',    emoji: '🎉' },
   { id: 'transporte', nombre: 'Transporte', emoji: '🚕' },
-  { id: 'educacion',  nombre: 'Educación',  emoji: '📚' }
+  { id: 'educacion',  nombre: 'Educación',  emoji: '📚' },
+  { id: 'profesionales', nombre: 'Profesionales', emoji: '💼' }
 ];
 
 // Días en el MISMO orden que devuelve Date.getDay() (0 = domingo).
@@ -139,6 +140,8 @@ function ordenarPorDestacado(negocios) {
      medianoche (ej. tacos de 19:00 a 02:00).
    - Para abierto 24 horas usa { "abre": "00:00", "cierra": "24:00" }.
    - Si ese día no abre, pon null.
+   - Horario partido (cierra a mediodía): usa una lista de turnos, ej.
+     "lunes": [ { "abre": "09:00", "cierra": "15:00" }, { "abre": "16:00", "cierra": "19:00" } ]
    ------------------------------------------------------------- */
 
 /**
@@ -193,8 +196,21 @@ function estaAbierto(negocio, fecha = new Date()) {
   const hoy = DIAS_SEMANA[fecha.getDay()];
   const ayer = DIAS_SEMANA[(fecha.getDay() + 6) % 7];
 
-  return abiertoEnTurnoDeHoy(horario[hoy], minutosAhora)
-      || abiertoPorTurnoDeAyer(horario[ayer], minutosAhora);
+  return turnosDelDia(horario, hoy).some(turno => abiertoEnTurnoDeHoy(turno, minutosAhora))
+      || turnosDelDia(horario, ayer).some(turno => abiertoPorTurnoDeAyer(turno, minutosAhora));
+}
+
+/**
+ * Regresa siempre una LISTA de turnos para un día, ordenada por hora:
+ *   null                       -> []
+ *   { abre, cierra }           -> [ { abre, cierra } ]
+ *   [ {...}, {...} ] (partido) -> la misma lista
+ */
+function turnosDelDia(horario, dia) {
+  const valor = horario[dia];
+  if (!valor) return [];
+  const turnos = Array.isArray(valor) ? valor : [valor];
+  return [...turnos].sort((a, b) => horaAMinutos(a.abre) - horaAMinutos(b.abre));
 }
 
 /**
@@ -220,7 +236,7 @@ function formatearHora(hora) {
  * Si no tiene, en pantalla se invita a preguntar por WhatsApp.
  */
 function tieneHorario(negocio) {
-  return Boolean(negocio.horario) && Object.values(negocio.horario).some(Boolean);
+  return Boolean(negocio.horario) && DIAS_SEMANA.some(dia => turnosDelDia(negocio.horario, dia).length > 0);
 }
 
 /**
@@ -241,8 +257,16 @@ function esTurno24Horas(turno) {
  * Texto del horario de un día: "Cerrado", "Abierto 24 horas"
  * o "7:00 p.m. – 2:00 a.m.".
  */
-function formatearHorarioDia(turno) {
-  if (!turno) return 'Cerrado';
+function formatearHorarioDia(valor) {
+  const turnos = turnosDelDia({ dia: valor }, 'dia');
+  if (turnos.length === 0) return 'Cerrado';
+  return turnos.map(formatearTurno).join(' y ');
+}
+
+/**
+ * Texto de un solo turno: "9:00 a.m. – 3:00 p.m." o "Abierto 24 horas".
+ */
+function formatearTurno(turno) {
   if (esTurno24Horas(turno)) return 'Abierto 24 horas';
   return formatearHora(turno.abre) + ' – ' + formatearHora(turno.cierra);
 }
@@ -261,11 +285,13 @@ function horaConPreposicion(hora) {
 function textoCierre(negocio, fecha) {
   const horario = negocio.horario || {};
   const minutosAhora = fecha.getHours() * 60 + fecha.getMinutes();
-  const turnoAyer = horario[DIAS_SEMANA[(fecha.getDay() + 6) % 7]];
-  const turnoHoy = horario[DIAS_SEMANA[fecha.getDay()]];
+  const turnosAyer = turnosDelDia(horario, DIAS_SEMANA[(fecha.getDay() + 6) % 7]);
+  const turnosHoy = turnosDelDia(horario, DIAS_SEMANA[fecha.getDay()]);
 
-  // Si seguimos en el turno de ayer (madrugada), ese es el que cuenta.
-  const turno = abiertoPorTurnoDeAyer(turnoAyer, minutosAhora) ? turnoAyer : turnoHoy;
+  // Si seguimos en un turno de ayer (madrugada), ese es el que cuenta;
+  // si no, el turno de hoy que está abierto ahorita.
+  const turno = turnosAyer.find(t => abiertoPorTurnoDeAyer(t, minutosAhora))
+             || turnosHoy.find(t => abiertoEnTurnoDeHoy(t, minutosAhora));
   if (esTurno24Horas(turno)) return 'Abierto 24 horas';
   return 'Cierra ' + horaConPreposicion(turno.cierra);
 }
@@ -278,16 +304,17 @@ function textoCierre(negocio, fecha) {
 function textoApertura(negocio, fecha) {
   const horario = negocio.horario || {};
   const minutosAhora = fecha.getHours() * 60 + fecha.getMinutes();
-  const turnoHoy = horario[DIAS_SEMANA[fecha.getDay()]];
-
-  if (turnoHoy && minutosAhora < horaAMinutos(turnoHoy.abre)) {
-    return 'Abre hoy ' + horaConPreposicion(turnoHoy.abre);
+  // ¿Todavía falta algún turno hoy? (ej. horario partido: vuelve a las 4:00 p.m.)
+  const siguienteHoy = turnosDelDia(horario, DIAS_SEMANA[fecha.getDay()])
+    .find(turno => minutosAhora < horaAMinutos(turno.abre));
+  if (siguienteHoy) {
+    return 'Abre hoy ' + horaConPreposicion(siguienteHoy.abre);
   }
 
   // Buscamos el siguiente día que sí abra (máximo una semana).
   for (let diasAdelante = 1; diasAdelante <= 7; diasAdelante++) {
     const dia = DIAS_SEMANA[(fecha.getDay() + diasAdelante) % 7];
-    const turno = horario[dia];
+    const turno = turnosDelDia(horario, dia)[0]; // el primer turno de ese día
     if (!turno) continue;
     const cuando = diasAdelante === 1 ? 'mañana' : 'el ' + NOMBRES_DIAS[dia].toLowerCase();
     return 'Abre ' + cuando + ' ' + horaConPreposicion(turno.abre);

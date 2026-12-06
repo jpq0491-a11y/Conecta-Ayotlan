@@ -206,14 +206,16 @@ function crearHorario(negocio) {
 
   const filas = ORDEN_DIAS.map(dia => {
     const esHoy = dia === hoy;
-    const turno = horario[dia];
+    const turnos = turnosDelDia(horario, dia);
     const claseFila = esHoy ? 'font-extrabold' : '';
-    const claseHora = turno ? 'text-stone-900' : 'text-stone-400';
+    const claseHora = turnos.length ? 'text-stone-900' : 'text-stone-400';
+    // Horario partido: cada turno en su propio renglón
+    const textoHorario = turnos.length ? turnos.map(formatearTurno).join('<br>') : 'Cerrado';
     const textoHoy = esHoy ? ' <span class="ml-1 rounded-full bg-stone-900 px-2 py-0.5 text-[10px] font-bold uppercase text-white">Hoy</span>' : '';
     return `
       <tr class="${claseFila}">
-        <th scope="row" class="py-1.5 pr-3 text-left font-[inherit]">${NOMBRES_DIAS[dia]}${textoHoy}</th>
-        <td class="py-1.5 text-right ${claseHora}">${formatearHorarioDia(turno)}</td>
+        <th scope="row" class="py-1.5 pr-3 text-left align-top font-[inherit]">${NOMBRES_DIAS[dia]}${textoHoy}</th>
+        <td class="py-1.5 text-right align-top ${claseHora}">${textoHorario}</td>
       </tr>`;
   }).join('');
 
