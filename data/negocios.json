@@ -244,5 +244,78 @@
       "sabado": { "abre": "09:00", "cierra": "14:00" },
       "domingo": null
     }
+  },
+  {
+    "id": "urba-urbanizadora-ayense",
+    "nombre": "URBA · Urbanizadora Ayense",
+    "categoria": "profesionales",
+    "subcategoria": "Constructora · Obra pública y privada",
+    "descripcion": "Construcciones que trascienden para hacer historia.\nDiseñamos y construimos obra pública y privada: residencial, comercial e industrial. Calles, edificios, espacios deportivos, naves industriales y más, desde el proyecto hasta los acabados.\n\nRegistro RUPC C-0751 y REPSE. Afiliada a CMIC y CICEJ.\n\nConstruimos con nuestros propios blocks de Construblock, empresa del mismo grupo.",
+    "telefono": "3481074190",
+    "whatsapp": "3481143052",
+    "direccion": "Carretera Santa Rita - La Ribera Km 3.5, Ayotlán, Jal.",
+    "lat": 20.5007107,
+    "lng": -102.3311051,
+    "logo": "img/urba/logo.webp",
+    "fotos": ["img/urba/fondo.webp"],
+    "aDomicilio": false,
+    "urgencias": false,
+    "destacado": false,
+    "horario": { "lunes": { "abre": "07:00", "cierra": "17:00" }, "martes": { "abre": "07:00", "cierra": "17:00" }, "miercoles": { "abre": "07:00", "cierra": "17:00" }, "jueves": { "abre": "07:00", "cierra": "17:00" }, "viernes": { "abre": "07:00", "cierra": "17:00" }, "sabado": { "abre": "07:00", "cierra": "14:00" }, "domingo": null },
+    "menu": [
+      { "producto": "Edificación", "descripcion": "Mercados, escuelas, casas de cultura, centros comunitarios, estacionamientos y obras de interior y exterior." },
+      { "producto": "Urbanización y obra pública", "descripcion": "Terracerías, pavimentos, banquetas, redes de agua y drenaje, alumbrado y señalamiento." },
+      { "producto": "Obra privada residencial", "descripcion": "Casas, departamentos y áreas comunes para fraccionamientos, desde el proyecto hasta los acabados." },
+      { "producto": "Obra comercial e industrial", "descripcion": "Tiendas, hoteles y naves industriales: estructura metálica, estacionamientos, drenaje e instalaciones." },
+      { "producto": "Infraestructura deportiva", "descripcion": "Domos polideportivos, canchas de usos múltiples y estadios." },
+      { "producto": "Imagen urbana", "descripcion": "Recuperación de sitios históricos y espacios públicos, parques y jardines." },
+      { "producto": "Instalaciones", "descripcion": "Instalaciones eléctricas y subestaciones, hidráulicas y sanitarias." },
+      { "producto": "Obras hidráulicas", "descripcion": "Agua potable, alcantarillado, saneamiento, tanques de almacenamiento y colectores." },
+      { "producto": "Vías terrestres", "descripcion": "Autopistas, caminos, puentes, cimentaciones profundas y mantenimiento carretero." },
+      { "producto": "Asesoría en obra pública", "descripcion": "Acompañamiento técnico en la planeación, gestión y ejecución de proyectos de obra pública." }
+    ],
+    "catalogo": [
+      { "grupo": "Obras realizadas", "portada": "img/urba/obras/estadio-chino-rivas.webp", "productos": [
+        { "nombre": "Estadio Chino Rivas, 2ª etapa", "foto": "img/urba/obras/estadio-chino-rivas.webp" },
+        { "nombre": "Calle Ricardo Flores Magón", "foto": "img/urba/obras/calle-ricardo-flores-magon.webp" },
+        { "nombre": "Tienda O'Reilly, Yurécuaro", "foto": "img/urba/obras/tienda-oreilly-yurecuaro.webp" },
+        { "nombre": "Torre de departamentos, Yurécuaro", "foto": "img/urba/obras/torre-departamentos-yurecuaro.webp" }
+      ] }
+    ]
+  },
+  {
+    "id": "construblock",
+    "nombre": "Construblock",
+    "categoria": "materiales",
+    "subcategoria": "Blocks, tabicones, concreto y piedra",
+    "descripcion": "Blocks de concreto hechos para durar.\nFabricamos blocks, tabicones y productos de concreto con materiales seleccionados, y también vendemos piedra laja y pórfido para pisos y fachadas.\n\n• Venta directa de fábrica, sin intermediarios.\n• Medidas uniformes, en gris o de colores.\n• Venta por pieza o por volumen para obra.\n\nTabicón sólido liso: 20×20×40, 15×20×40, 12×20×40 y 10×14×28 cm.\nBlock hueco cara rústica: 20×20×40 y 15×20×40 cm.\nBlock sólido cara rústica: 20×20×40 cm.\n\nEmpresa del grupo URBA: cada pieza se pone a prueba en obra real.",
+    "telefono": "3481143052",
+    "whatsapp": "3315206913",
+    "direccion": "Carretera Santa Rita - La Ribera Km 3.5, Ayotlán, Jal.",
+    "lat": 20.5007107,
+    "lng": -102.3311051,
+    "logo": "img/construblock/logo.webp",
+    "fotos": ["img/construblock/fondo.webp"],
+    "aDomicilio": false,
+    "urgencias": false,
+    "destacado": false,
+    "horario": { "lunes": { "abre": "07:00", "cierra": "17:00" }, "martes": { "abre": "07:00", "cierra": "17:00" }, "miercoles": { "abre": "07:00", "cierra": "17:00" }, "jueves": { "abre": "07:00", "cierra": "17:00" }, "viernes": { "abre": "07:00", "cierra": "17:00" }, "sabado": { "abre": "07:00", "cierra": "14:00" }, "domingo": null },
+    "catalogo": [
+      { "grupo": "Blocks y tabicones", "portada": "img/construblock/productos/tabicon-solido-liso.webp", "productos": [
+        { "nombre": "Tabicón sólido liso", "foto": "img/construblock/productos/tabicon-solido-liso.webp" },
+        { "nombre": "Block hueco cara rústica, de colores", "foto": "img/construblock/productos/block-hueco-rustico-colores.webp" },
+        { "nombre": "Block hueco cara rústica, gris", "foto": "img/construblock/productos/block-hueco-rustico.webp" },
+        { "nombre": "Block sólido cara rústica", "foto": "img/construblock/productos/block-solido-rustico.webp" }
+      ] },
+      { "grupo": "Concreto", "portada": "img/construblock/productos/brocal.webp", "productos": [
+        { "nombre": "Brocal completo de concreto", "foto": "img/construblock/productos/brocal.webp" },
+        { "nombre": "Postes de concreto (5 hilos 2 m · 4 hilos 1.8 m)", "foto": "img/construblock/productos/postes-concreto.webp" }
+      ] },
+      { "grupo": "Piedra", "portada": "img/construblock/productos/laja-cortada.webp", "productos": [
+        { "nombre": "Piedra laja cortada (por m²)", "foto": "img/construblock/productos/laja-cortada.webp" },
+        { "nombre": "Laja irregular (por tonelada)", "foto": "img/construblock/productos/laja-irregular.webp" },
+        { "nombre": "Piedra pórfido irregular (por m²)", "foto": "img/construblock/productos/porfido-irregular.webp" }
+      ] }
+    ]
   }
 ]

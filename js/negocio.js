@@ -184,7 +184,10 @@ function crearTarjetaMenu(negocio, item) {
     <li class="flex items-center justify-between gap-3 rounded-2xl border border-stone-200 p-4">
       <div class="min-w-0">
         <p class="font-bold leading-snug">${producto}</p>
-        <p class="mt-0.5 text-sm font-medium text-stone-500">${item.precio != null ? formatearPrecio(item.precio) : 'Pregunta el precio'}</p>
+        ${item.descripcion ? `<p class="mt-0.5 text-sm text-stone-600">${escaparHTML(item.descripcion)}</p>` : ''}
+        ${item.precio != null || !item.descripcion
+          ? `<p class="mt-0.5 text-sm font-medium text-stone-500">${item.precio != null ? formatearPrecio(item.precio) : 'Pregunta el precio'}</p>`
+          : ''}
       </div>
       <a href="${crearEnlaceWhatsApp(negocio.whatsapp, mensaje)}" target="_blank" rel="noopener"
          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xl font-bold hover:bg-stone-900 hover:text-white"

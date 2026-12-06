@@ -12,7 +12,7 @@ Esta es la **Fase 1**: una página estática sin usuarios ni base de datos. Los 
 
 - Buscador por nombre, categoría o palabra clave ("tacos", "dentista", "pozole"…). No importan los acentos.
 - Botón **"¿Qué se te antoja hoy?"**, que muestra solo la comida abierta en este momento.
-- 10 categorías: Comida, Salud, Mascotas, Oficios, Belleza, Tiendas, Eventos, Transporte, Educación y Profesionales.
+- 11 categorías: Comida, Salud, Mascotas, Oficios, Belleza, Tiendas, Eventos, Transporte, Educación, Profesionales y Materiales.
 - Sección de **Urgencias** con botón para llamar.
 - Etiqueta "Abierto ahora" o "Cerrado" calculada con la hora actual. Funciona con horarios que pasan de la medianoche (ej. tacos de 7 p.m. a 2 a.m.).
 - Página de detalle con portada, logo, horario por día, mapa de Google Maps, menú o precios, y botones de WhatsApp, llamar y "Cómo llegar".
@@ -113,7 +113,7 @@ Solo hay que **agregar un objeto al arreglo** de `data/negocios.json`. Copia uno
 | Campo | Qué poner |
 |---|---|
 | `id` | Texto único, en minúsculas, sin espacios ni acentos (se usa en la dirección: `negocio.html?id=...`). |
-| `categoria` | Una de estas: `comida`, `salud`, `mascotas`, `oficios`, `belleza`, `tiendas`, `eventos`, `transporte`, `educacion`, `profesionales`. |
+| `categoria` | Una de estas: `comida`, `salud`, `mascotas`, `oficios`, `belleza`, `tiendas`, `eventos`, `transporte`, `educacion`, `profesionales`, `materiales`. |
 | `telefono` / `whatsapp` | 10 dígitos, sin +52 (se agrega solo). |
 | `lat` / `lng` | Coordenadas. En Google Maps, haz clic derecho sobre el lugar y copia los números que aparecen. |
 | `logo` | Opcional. Imagen cuadrada del logo; se muestra en un círculo junto al nombre. |

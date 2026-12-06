@@ -46,7 +46,8 @@ const CATEGORIAS = [
   { id: 'eventos',    nombre: 'Eventos',    emoji: '🎉' },
   { id: 'transporte', nombre: 'Transporte', emoji: '🚕' },
   { id: 'educacion',  nombre: 'Educación',  emoji: '📚' },
-  { id: 'profesionales', nombre: 'Profesionales', emoji: '💼' }
+  { id: 'profesionales', nombre: 'Profesionales', emoji: '💼' },
+  { id: 'materiales', nombre: 'Materiales', emoji: '🧱' }
 ];
 
 // Días en el MISMO orden que devuelve Date.getDay() (0 = domingo).
