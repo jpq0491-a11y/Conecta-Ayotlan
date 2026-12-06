@@ -318,5 +318,24 @@
         { "nombre": "Piedra pórfido irregular (por m²)", "foto": "img/construblock/productos/porfido-irregular.webp" }
       ] }
     ]
+  },
+  {
+    "id": "lachos-pizza",
+    "nombre": "Lacho's Pizza",
+    "categoria": "comida",
+    "subcategoria": "Pizzas, hamburguesas y alitas",
+    "descripcion": "Restaurante de pizza, hamburguesas, alitas, papas y más. ¡El mejor sabor!",
+    "telefono": "3459180808",
+    "direccion": "González Gallo #190, Ayotlán, Jal.",
+    "lat": 20.5278197,
+    "lng": -102.3294313,
+    "logo": "img/pizza_lachos/logo.webp",
+    "fotos": ["img/pizza_lachos/fondo.webp", "img/pizza_lachos/horario.webp"],
+    "facebook": "https://www.facebook.com/LachospizzaAyo",
+    "instagram": "https://www.instagram.com/lachospizzaayo/",
+    "aDomicilio": false,
+    "urgencias": false,
+    "destacado": false,
+    "horario": { "lunes": null, "martes": { "abre": "11:00", "cierra": "22:00" }, "miercoles": { "abre": "11:00", "cierra": "22:00" }, "jueves": { "abre": "11:00", "cierra": "22:00" }, "viernes": { "abre": "11:00", "cierra": "22:00" }, "sabado": { "abre": "11:00", "cierra": "22:00" }, "domingo": { "abre": "11:00", "cierra": "22:00" } }
   }
 ]

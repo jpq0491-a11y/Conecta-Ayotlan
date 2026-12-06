@@ -114,7 +114,8 @@ Solo hay que **agregar un objeto al arreglo** de `data/negocios.json`. Copia uno
 | `id` | Texto único, en minúsculas, sin espacios ni acentos (se usa en la dirección: `negocio.html?id=...`). |
 | `categoria` | Una de estas: `comida`, `salud`, `mascotas`, `oficios`, `belleza`, `tiendas`, `eventos`, `transporte`, `educacion`, `profesionales`, `materiales`. |
 | `otrasCategorias` | Opcional. Lista de categorías extra donde también aparece, ej. `["materiales"]`. |
-| `telefono` / `whatsapp` | 10 dígitos, sin +52 (se agrega solo). |
+| `facebook`, `instagram` | Opcionales. Enlace completo (https://...) a sus redes; salen como botones junto a la ubicación. |
+| `telefono` / `whatsapp` | 10 dígitos, sin +52 (se agrega solo). Si no tiene WhatsApp, omite `whatsapp`: el botón principal será "Llamar". |
 | `lat` / `lng` | Coordenadas. En Google Maps, haz clic derecho sobre el lugar y copia los números que aparecen. |
 | `logo` | Opcional. Imagen cuadrada del logo; se muestra en un círculo junto al nombre. |
 | `fotos` | Lista de rutas de imágenes. La primera es la portada (tarjeta y página del negocio). |

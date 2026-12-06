@@ -105,18 +105,22 @@ function crearBotonesContacto(negocio, conComoLlegar = false) {
       <span aria-hidden="true">🧭</span> Cómo llegar
     </a>` : '';
 
-  return `
+  // Sin WhatsApp, "Llamar" pasa a ser el botón principal (verde).
+  const whatsapp = tieneWhatsApp(negocio) ? `
     <a href="${crearEnlaceWhatsApp(negocio.whatsapp)}" target="_blank" rel="noopener"
        class="boton-tactil flex flex-1 items-center justify-center gap-2 rounded-full bg-green-700 px-5 font-bold text-white hover:bg-green-800 sm:flex-none"
        aria-label="Escribir por WhatsApp a ${nombre}">
       ${ICONO_WHATSAPP} WhatsApp
-    </a>
+    </a>` : '';
+  const colorLlamar = tieneWhatsApp(negocio) ? 'bg-stone-900 hover:bg-stone-700' : 'bg-green-700 hover:bg-green-800';
+  const llamar = negocio.telefono ? `
     <a href="${crearEnlaceLlamada(negocio.telefono)}"
-       class="boton-tactil flex flex-1 items-center justify-center gap-2 rounded-full bg-stone-900 px-5 font-bold text-white hover:bg-stone-700 sm:flex-none"
+       class="boton-tactil flex flex-1 items-center justify-center gap-2 rounded-full ${colorLlamar} px-5 font-bold text-white sm:flex-none"
        aria-label="Llamar a ${nombre}">
       <span aria-hidden="true">📞</span> Llamar
-    </a>
-    ${comoLlegar}`;
+    </a>` : '';
+
+  return whatsapp + llamar + comoLlegar;
 }
 
 /**
@@ -189,9 +193,8 @@ function crearTarjetaMenu(negocio, item) {
           ? `<p class="mt-0.5 text-sm font-medium text-stone-500">${item.precio != null ? formatearPrecio(item.precio) : 'Pregunta el precio'}</p>`
           : ''}
       </div>
-      <a href="${crearEnlaceWhatsApp(negocio.whatsapp, mensaje)}" target="_blank" rel="noopener"
-         class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xl font-bold hover:bg-stone-900 hover:text-white"
-         aria-label="Pedir ${producto} por WhatsApp">+</a>
+      ${crearBotonMas(negocio, mensaje, 'Pedir ' + producto + ' por WhatsApp',
+        'flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xl font-bold hover:bg-stone-900 hover:text-white')}
     </li>`;
 }
 
@@ -256,11 +259,29 @@ function crearTarjetaUbicacion(negocio) {
           <h2 id="titulo-ubicacion" class="font-extrabold">Ubicación</h2>
           <p class="mt-1 text-sm text-stone-600">${direccion}</p>
           ${comoLlegar}
+          ${crearRedesSociales(negocio)}
           <hr class="my-4 border-stone-200">
           ${crearHorario(negocio)}
         </div>
       </div>
     </aside>`;
+}
+
+/**
+ * Enlaces a Facebook e Instagram, si el negocio los tiene.
+ */
+function crearRedesSociales(negocio) {
+  const redes = [
+    { url: negocio.facebook,  nombre: 'Facebook',  color: 'bg-[#1877F2] hover:bg-[#0f65d6]' },
+    { url: negocio.instagram, nombre: 'Instagram', color: 'bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] hover:opacity-90' },
+  ].filter(red => red.url && red.url.startsWith('https://'));
+  if (redes.length === 0) return '';
+  return `
+          <div class="mt-4 flex flex-wrap gap-2">
+            ${redes.map(red => `
+            <a href="${escaparHTML(red.url)}" target="_blank" rel="noopener"
+               class="inline-flex items-center rounded-full ${red.color} px-4 py-2 text-sm font-bold text-white">${red.nombre}</a>`).join('')}
+          </div>`;
 }
 
 /**
@@ -341,9 +362,8 @@ function crearTarjetaProducto(negocio, producto, indiceGrupo) {
           <p class="text-sm font-bold leading-snug">${nombre}</p>
           ${precio}
         </div>
-        <a href="${crearEnlaceWhatsApp(negocio.whatsapp, mensaje)}" target="_blank" rel="noopener"
-           class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-100 text-lg font-bold hover:bg-stone-900 hover:text-white"
-           aria-label="Preguntar por ${nombre} por WhatsApp">+</a>
+        ${crearBotonMas(negocio, mensaje, 'Preguntar por ' + nombre + ' por WhatsApp',
+          'flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-100 text-lg font-bold hover:bg-stone-900 hover:text-white')}
       </div>
     </li>`;
 }
@@ -421,6 +441,8 @@ function abrirVisor(negocio, foto, nombre) {
   document.getElementById('visor-foto').src = foto;
   document.getElementById('visor-foto').alt = nombre;
   document.getElementById('visor-nombre').textContent = nombre;
+  // Sin WhatsApp, el visor no muestra el botón "Preguntar".
+  document.getElementById('visor-whatsapp').style.display = tieneWhatsApp(negocio) ? '' : 'none';
   document.getElementById('visor-whatsapp').href =
     crearEnlaceWhatsApp(negocio.whatsapp, MENSAJE_CLIENTE + '. Me interesa: ' + nombre);
   visor.showModal();

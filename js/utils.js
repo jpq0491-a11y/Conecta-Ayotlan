@@ -354,6 +354,23 @@ function crearEnlaceWhatsApp(numero, mensaje = MENSAJE_CLIENTE) {
 /**
  * Arma el enlace para llamar desde el celular: tel:+523910000001
  */
+/**
+ * ¿El negocio tiene WhatsApp? Algunos solo tienen teléfono fijo.
+ */
+function tieneWhatsApp(negocio) {
+  return Boolean(negocio.whatsapp);
+}
+
+/**
+ * Botón "+" para pedir o preguntar por un producto: por WhatsApp si tiene,
+ * si no, no se muestra (el botón "Llamar" de arriba ya cubre ese caso).
+ */
+function crearBotonMas(negocio, mensaje, etiqueta, clases) {
+  if (!tieneWhatsApp(negocio)) return '';
+  return `<a href="${crearEnlaceWhatsApp(negocio.whatsapp, mensaje)}" target="_blank" rel="noopener"
+         class="${clases}" aria-label="${etiqueta}">+</a>`;
+}
+
 function crearEnlaceLlamada(telefono) {
   return 'tel:+' + CLAVE_PAIS + limpiarTelefono(telefono);
 }
@@ -371,7 +388,8 @@ function normalizarTexto(texto) {
   return String(texto || '')
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/['’]/g, ''); // "Lacho's" también se encuentra como "lachos"
 }
 
 /**

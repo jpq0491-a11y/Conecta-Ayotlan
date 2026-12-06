@@ -165,11 +165,15 @@ function crearTarjetaNegocio(negocio) {
              class="aspect-[16/9] w-full object-cover transition duration-300 group-hover:scale-105 ${cerrado ? 'foto-cerrado' : ''}"
              ${atributoImagenRespaldo()}>
         <div class="absolute left-3 top-3 flex flex-wrap gap-1.5">${etiquetas}</div>
+        ${tieneWhatsApp(negocio) ? `
         <a href="${crearEnlaceWhatsApp(negocio.whatsapp)}" target="_blank" rel="noopener"
            class="absolute bottom-3 right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-green-700 shadow-md transition hover:scale-110"
            aria-label="Escribir por WhatsApp a ${nombre}">
           ${ICONO_WHATSAPP}
-        </a>
+        </a>` : negocio.telefono ? `
+        <a href="${crearEnlaceLlamada(negocio.telefono)}"
+           class="absolute bottom-3 right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-xl shadow-md transition hover:scale-110"
+           aria-label="Llamar a ${nombre}"><span aria-hidden="true">📞</span></a>` : ''}
       </div>
       <div class="mt-2.5 flex items-start gap-3">
         ${logo}
