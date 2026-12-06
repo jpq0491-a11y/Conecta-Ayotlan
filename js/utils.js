@@ -392,6 +392,14 @@ function escaparHTML(texto) {
 /**
  * Busca la información de una categoría por su id.
  */
+/**
+ * ¿El negocio aparece en esta categoría? Cuenta la principal ("categoria")
+ * y las extra de "otrasCategorias", ej. una ferretería que también vende materiales.
+ */
+function perteneceACategoria(negocio, idCategoria) {
+  return negocio.categoria === idCategoria || (negocio.otrasCategorias || []).includes(idCategoria);
+}
+
 function obtenerCategoria(idCategoria) {
   return CATEGORIAS.find(cat => cat.id === idCategoria)
       || { id: idCategoria, nombre: idCategoria, emoji: '📍' };

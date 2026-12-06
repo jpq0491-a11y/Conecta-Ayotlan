@@ -3,6 +3,7 @@
     "id": "ferreteria-relco",
     "nombre": "Ferretería Relco",
     "categoria": "tiendas",
+    "otrasCategorias": ["materiales"],
     "subcategoria": "Ferretería",
     "descripcion": "Venta de herramientas y materiales para construcción. Soldadura y gases INFRA, tablaroca Panel Rey, concreto estampado Sicone, adhesivos ADE 1000 y herramienta Truper. Tubos de concreto exclusivos de Relco.",
     "telefono": "3459183124",

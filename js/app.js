@@ -112,7 +112,7 @@ function coincideConBusqueda(negocio, texto) {
  */
 function filtrarNegocios(negocios) {
   return negocios.filter(negocio => {
-    if (estado.categoria && negocio.categoria !== estado.categoria) return false;
+    if (estado.categoria && !perteneceACategoria(negocio, estado.categoria)) return false;
     if (estado.soloAbiertos && !estaAbierto(negocio)) return false;
     if (estado.soloDomicilio && !negocio.aDomicilio) return false;
     if (estado.soloDestacados && !negocio.destacado) return false;
