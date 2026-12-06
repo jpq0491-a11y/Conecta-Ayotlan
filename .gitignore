@@ -11,3 +11,4 @@ desktop.ini
 
 # Se genera solo en cada deploy (scripts/generar-sitemap.js)
 sitemap.xml
+.wrangler/
