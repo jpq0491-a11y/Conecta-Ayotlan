@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://conecta-ayotlan.com/sitemap.xml
+Sitemap: https://www.conecta-ayotlan.com/sitemap.xml

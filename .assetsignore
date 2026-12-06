@@ -1,0 +1,15 @@
+# Archivos del proyecto que NO se publican en Cloudflare
+.git
+.github
+.wrangler
+.netlify
+node_modules
+scripts
+README.md
+netlify.toml
+serve.json
+wrangler.jsonc
+.gitignore
+.assetsignore
+img/mahe spa-beauty
+img/servicios_juridicos_falcon/69295f97-d5dc-45a9-ac45-31b2550dca23.jpg

@@ -1,4 +1,7 @@
 {
   "cleanUrls": false,
-  "rewrites": [{ "source": "/", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/negocio", "destination": "/negocio.html" }
+  ]
 }

@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Dominio del sitio (cámbialo aquí si algún día cambias de dominio)
-const DOMINIO = 'https://conecta-ayotlan.com';
+const DOMINIO = 'https://www.conecta-ayotlan.com';
 
 const raiz = path.join(__dirname, '..');
 const negocios = JSON.parse(fs.readFileSync(path.join(raiz, 'data', 'negocios.json'), 'utf8'));
@@ -19,7 +19,7 @@ const hoy = new Date().toISOString().slice(0, 10); // ej. 2026-12-05
 const direcciones = [
   { url: DOMINIO + '/', prioridad: '1.0' },
   ...negocios.map(negocio => ({
-    url: DOMINIO + '/negocio.html?id=' + encodeURIComponent(negocio.id),
+    url: DOMINIO + '/negocio?id=' + encodeURIComponent(negocio.id),
     prioridad: '0.8'
   }))
 ];

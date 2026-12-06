@@ -283,7 +283,7 @@ function crearMensajeNoEncontrado() {
       <p class="text-6xl" aria-hidden="true">🔎</p>
       <h1 class="mt-4 text-2xl font-extrabold">No encontramos este negocio</h1>
       <p class="mt-2 text-stone-500">Puede que el enlace esté mal escrito o que el negocio ya no esté en el directorio.</p>
-      <a href="index.html" class="boton-tactil mt-6 inline-flex items-center rounded-full bg-stone-900 px-6 font-bold text-white hover:bg-stone-700">
+      <a href="./" class="boton-tactil mt-6 inline-flex items-center rounded-full bg-stone-900 px-6 font-bold text-white hover:bg-stone-700">
         Ver todos los negocios
       </a>
     </div>`;
@@ -486,7 +486,7 @@ function crearUrlMapaGoogle(negocio) {
  * con los datos del negocio, para que Google muestre bien cada uno.
  */
 function actualizarEtiquetasSEO(negocio) {
-  const url = 'https://conecta-ayotlan.com/negocio.html?id=' + encodeURIComponent(negocio.id);
+  const url = 'https://www.conecta-ayotlan.com/negocio?id=' + encodeURIComponent(negocio.id);
   const descripcion = negocio.nombre + ' en Ayotlán, Jalisco. ' + negocio.subcategoria + '. Horario, servicios y contacto por WhatsApp.';
   document.querySelector('link[rel="canonical"]').href = url;
   document.querySelector('meta[name="description"]').content = descripcion;

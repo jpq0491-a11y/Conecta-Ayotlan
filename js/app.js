@@ -142,7 +142,7 @@ function hayFiltrosActivos() {
 function crearTarjetaNegocio(negocio) {
   const categoria = obtenerCategoria(negocio.categoria);
   const foto = (negocio.fotos && negocio.fotos[0]) || IMAGEN_RESPALDO;
-  const urlDetalle = 'negocio.html?id=' + encodeURIComponent(negocio.id);
+  const urlDetalle = 'negocio?id=' + encodeURIComponent(negocio.id);
   const nombre = escaparHTML(negocio.nombre);
   const cerrado = tieneHorario(negocio) && !estaAbierto(negocio); // foto apagada solo si sabemos que cerró
 
@@ -193,7 +193,7 @@ function crearTarjetaNegocio(negocio) {
 function crearTarjetaUrgencia(negocio) {
   const categoria = obtenerCategoria(negocio.categoria);
   const nombre = escaparHTML(negocio.nombre);
-  const urlDetalle = 'negocio.html?id=' + encodeURIComponent(negocio.id);
+  const urlDetalle = 'negocio?id=' + encodeURIComponent(negocio.id);
 
   return `
     <article class="flex h-full flex-col gap-3 rounded-2xl border border-stone-200 p-4">

@@ -1,0 +1,9 @@
+// Configuración para publicar en Cloudflare (Workers con archivos estáticos).
+// Cloudflare corre "node scripts/generar-sitemap.js" y luego "npx wrangler deploy".
+{
+  "name": "conecta-ayotlan",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}
