@@ -35,7 +35,10 @@ Esta es la **Fase 1**: una página estática sin usuarios ni base de datos. Los 
 ├── js/negocio.js       Lógica de la página de detalle
 ├── data/negocios.json  Lista de negocios
 ├── img/                Placeholders SVG por categoría y una carpeta por negocio (img/ferreteria_relco/…)
-└── serve.json          Configuración para probar con `npx serve`
+├── serve.json          Configuración para probar con `npx serve`
+├── netlify.toml        Configuración de Netlify (sitemap y redirección al dominio)
+├── robots.txt          Indica a Google dónde está el mapa del sitio
+└── scripts/generar-sitemap.js   Crea sitemap.xml en cada deploy
 ```
 
 ---
@@ -180,6 +183,15 @@ Para actualizarlo, ve a la pestaña **Deploys** y vuelve a arrastrar la carpeta.
 4. Listo: cada vez que hagas `git push`, el sitio se actualiza solo.
 
 > En **Vercel** el proceso es casi igual: *Add New → Project*, importa el repositorio y en *Framework Preset* elige **Other**.
+
+---
+
+## 🔎 Dominio y Google
+
+- El sitio vive en **https://conecta-ayotlan.com** (la dirección de Netlify redirige ahí).
+- En cada deploy, Netlify ejecuta `scripts/generar-sitemap.js`, que crea `sitemap.xml` con una página por negocio. No hay que editarlo a mano: al agregar un negocio al JSON, aparece solo.
+- El mapa del sitio está dado de alta en Google Search Console: `https://conecta-ayotlan.com/sitemap.xml`.
+- Para publicar cambios: `git add -A`, `git commit -m "..."` y `git push`. Netlify publica solo.
 
 ---
 
