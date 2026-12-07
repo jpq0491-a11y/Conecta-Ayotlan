@@ -320,6 +320,8 @@ function crearMensajeNoEncontrado() {
          "productos": [ { "nombre": "Poste", "foto": "img/.../poste.webp", "precio": 85 } ] }
      ]
    "portada" y "precio" son opcionales.
+   Con varios grupos la sección se llama "Productos"; para otro nombre
+   (ej. "Galería" en un salón) agrega "tituloCatalogo": "Galería" al negocio.
    ============================================================= */
 
 /**
@@ -383,7 +385,7 @@ function crearCatalogo(negocio) {
 
   return `
     <section class="mt-10" aria-labelledby="titulo-productos">
-      <h2 id="titulo-productos" class="text-xl font-extrabold tracking-tight">${negocio.catalogo.length > 1 ? 'Productos' : escaparHTML(negocio.catalogo[0].grupo)}</h2>
+      <h2 id="titulo-productos" class="text-xl font-extrabold tracking-tight">${escaparHTML(negocio.tituloCatalogo || (negocio.catalogo.length > 1 ? 'Productos' : negocio.catalogo[0].grupo))}</h2>
       <p class="text-sm text-stone-500">Toca una foto para verla en grande, o + para preguntar por WhatsApp</p>
       <!-- Los chips solo se muestran si hay más de un grupo -->
       <div id="chips-grupos" class="sin-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0 ${negocio.catalogo.length > 1 ? '' : 'hidden'}"

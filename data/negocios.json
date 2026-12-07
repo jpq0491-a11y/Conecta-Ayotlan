@@ -221,6 +221,68 @@
     ]
   },
   {
+    "id": "gale-salon",
+    "nombre": "Gale Salón",
+    "categoria": "belleza",
+    "subcategoria": "Estética: corte, color, peinado y maquillaje",
+    "descripcion": "By Betty Gallegos León.\nCortes de cabello, colorimetría y efectos de color, peinado y maquillaje. Paquetes para novias y mamás de quinceañeras.\n\nTambién atendemos a domicilio (con costo extra).\n\nTu belleza, nuestra pasión. ✨",
+    "telefono": "3310908441",
+    "whatsapp": "3310908441",
+    "direccion": "Placita Santa Fe, local #19 (segundo piso), enfrente del Banco Azteca, Ayotlán, Jal.",
+    "logo": "img/gale_salon/logo.webp",
+    "fotos": ["img/gale_salon/fondo.webp", "img/gale_salon/trabajo.webp"],
+    "facebook": "https://www.facebook.com/share/1AQeu2tPmd/",
+    "instagram": "https://www.instagram.com/gale_salon_ayotlan/",
+    "tituloCatalogo": "Galería",
+    "aDomicilio": true,
+    "urgencias": false,
+    "destacado": false,
+    "horario": {
+      "lunes": [{ "abre": "11:00", "cierra": "14:00" }, { "abre": "16:00", "cierra": "20:00" }],
+      "martes": [{ "abre": "11:00", "cierra": "14:00" }, { "abre": "16:00", "cierra": "20:00" }],
+      "miercoles": [{ "abre": "11:00", "cierra": "14:00" }, { "abre": "16:00", "cierra": "20:00" }],
+      "jueves": [{ "abre": "11:00", "cierra": "14:00" }, { "abre": "16:00", "cierra": "20:00" }],
+      "viernes": [{ "abre": "11:00", "cierra": "14:00" }, { "abre": "16:00", "cierra": "20:00" }],
+      "sabado": [{ "abre": "11:00", "cierra": "14:00" }, { "abre": "16:00", "cierra": "20:00" }],
+      "domingo": null
+    },
+    "menu": [
+      { "producto": "Corte caballero", "precio": 100, "grupo": "Corte" },
+      { "producto": "Corte dama", "precio": 120, "grupo": "Corte" },
+      { "producto": "Corte niños", "precio": 100, "grupo": "Corte" },
+      { "producto": "Corte bordado", "descripcion": "Despunte a mano alzada, shot de hidratación y alaciado express.", "precio": 350, "grupo": "Corte" },
+      { "producto": "Retoque de raíz (máx. 5 cm)", "precio": 350, "grupo": "Colorimetría" },
+      { "producto": "Tintes parejos", "descripcion": "Precio desde", "precio": 450, "grupo": "Colorimetría" },
+      { "producto": "Efectos de color", "descripcion": "Precio desde", "precio": 1850, "grupo": "Colorimetría" },
+      { "producto": "Baños de color", "descripcion": "Precio desde", "precio": 750, "grupo": "Colorimetría" },
+      { "producto": "Maquillaje y peinado social", "descripcion": "Ondas o planchado.", "precio": 890, "grupo": "Maquillaje y peinado" },
+      { "producto": "Maquillaje y peinado premium", "precio": 950, "grupo": "Maquillaje y peinado" },
+      { "producto": "Paquete para novias", "descripcion": "Precio desde", "precio": 3500, "grupo": "Paquetes" },
+      { "producto": "Paquete para mamás de quinceañeras", "descripcion": "Precio desde", "precio": 2900, "grupo": "Paquetes" }
+    ],
+    "catalogo": [
+      {
+        "grupo": "Trabajos",
+        "portada": "img/gale_salon/trabajos/portada.webp",
+        "productos": [
+          { "nombre": "Efecto rubio cenizo", "foto": "img/gale_salon/trabajos/efecto-rubio-cenizo.webp" },
+          { "nombre": "Color castaño claro", "foto": "img/gale_salon/trabajos/color-castano-claro.webp" },
+          { "nombre": "Mechas con ondas", "foto": "img/gale_salon/trabajos/ondas-mechas.webp" },
+          { "nombre": "Mechas con ondas (otro ángulo)", "foto": "img/gale_salon/trabajos/ondas-mechas-2.webp" }
+        ]
+      },
+      {
+        "grupo": "Precios y recomendaciones",
+        "portada": "img/gale_salon/productos/portada.webp",
+        "productos": [
+          { "nombre": "Lista de precios", "foto": "img/gale_salon/productos/lista-precios.webp" },
+          { "nombre": "Recomendaciones para tintes y efectos de color", "foto": "img/gale_salon/productos/recomendaciones-color.webp" },
+          { "nombre": "Recomendaciones para peinado y maquillaje", "foto": "img/gale_salon/productos/recomendaciones-peinado-maquillaje.webp" }
+        ]
+      }
+    ]
+  },
+  {
     "id": "servicios-juridicos-falcon",
     "nombre": "Servicios Integrales Jurídicos Falcón",
     "categoria": "profesionales",
