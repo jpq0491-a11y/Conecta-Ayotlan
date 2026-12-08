@@ -386,6 +386,7 @@
     "id": "lachos-pizza",
     "nombre": "Lacho's Pizza",
     "categoria": "comida",
+    "tipo": "comida-rapida",
     "subcategoria": "Pizzas, hamburguesas y alitas",
     "descripcion": "Restaurante de pizza, hamburguesas, alitas, papas y más. ¡El mejor sabor!",
     "telefono": "3459180808",

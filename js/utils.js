@@ -41,7 +41,14 @@ const IMAGEN_RESPALDO = 'img/placeholder.svg';
 // lleva "tipo" con el id, ej. "tipo": "ferreteria". Los tipos se muestran
 // aunque todavía no tengan negocios.
 const CATEGORIAS = [
-  { id: 'comida',     nombre: 'Comida',     emoji: '🌮' },
+  { id: 'comida',     nombre: 'Comida',     emoji: '🌮', tipos: [
+    { id: 'antojitos',     nombre: 'Tacos y antojitos', emoji: '🌮' },
+    { id: 'fondas',        nombre: 'Fondas',            emoji: '🍲' },
+    { id: 'comida-rapida', nombre: 'Comida rápida',     emoji: '🍕' },
+    { id: 'mariscos',      nombre: 'Mariscos',          emoji: '🦐' },
+    { id: 'panaderia',     nombre: 'Panaderías',        emoji: '🥖' },
+    { id: 'postres',       nombre: 'Postres y café',    emoji: '🍦' }
+  ] },
   { id: 'salud',      nombre: 'Salud',      emoji: '🩺' },
   { id: 'mascotas',   nombre: 'Mascotas',   emoji: '🐾' },
   { id: 'oficios',    nombre: 'Oficios',    emoji: '🔧' },

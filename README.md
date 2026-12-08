@@ -116,7 +116,7 @@ Solo hay que **agregar un objeto al arreglo** de `data/negocios.json`. Copia uno
 |---|---|
 | `id` | Texto único, en minúsculas, sin espacios ni acentos (se usa en la dirección: `negocio.html?id=...`). |
 | `categoria` | Una de estas: `comida`, `salud`, `mascotas`, `oficios`, `belleza`, `tiendas`, `eventos`, `transporte`, `educacion`, `profesionales`, `materiales`. |
-| `tipo` | Opcional. Sección dentro de su categoría. Para `tiendas`: `ferreteria`, `abarrotes`, `farmacia` o `papeleria`. Los tipos se definen en `CATEGORIAS` (`js/utils.js`). |
+| `tipo` | Opcional. Sección dentro de su categoría. Para `tiendas`: `ferreteria`, `abarrotes`, `farmacia` o `papeleria`. Para `comida`: `antojitos`, `fondas`, `comida-rapida`, `mariscos`, `panaderia` o `postres`. Los tipos se definen en `CATEGORIAS` (`js/utils.js`). |
 | `otrasCategorias` | Opcional. Lista de categorías extra donde también aparece, ej. `["materiales"]`. |
 | `facebook`, `instagram` | Opcionales. Enlace completo (https://...) a sus redes; salen como botones junto a la ubicación. |
 | `telefono` / `whatsapp` | 10 dígitos, sin +52 (se agrega solo). Si no tiene WhatsApp, omite `whatsapp`: el botón principal será "Llamar". |
