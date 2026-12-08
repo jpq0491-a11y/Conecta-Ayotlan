@@ -22,7 +22,8 @@ const estado = {
   texto: '',             // lo que se escribió en el buscador
   soloAbiertos: false,   // filtro "Abierto ahora"
   soloDomicilio: false,  // filtro "A domicilio"
-  soloDestacados: false  // filtro "Destacados"
+  soloDestacados: false, // filtro "Destacados"
+  soloUrgencias: false   // banner "Urgencias" (no tiene botón en la fila de filtros)
 };
 
 // Aquí guardamos todos los negocios una vez cargados.
@@ -47,6 +48,7 @@ const elementos = {
   botonesFiltro: document.querySelectorAll('.filtro'),
   botonLimpiar: document.getElementById('boton-limpiar'),
   botonAntojo: document.getElementById('boton-antojo'),
+  botonUrgencias: document.getElementById('boton-urgencias'),
   saludo: document.getElementById('saludo'),
   vistaInicio: document.getElementById('vista-inicio'),
   carruseles: document.getElementById('carruseles'),
@@ -121,6 +123,7 @@ function filtrarNegocios(negocios) {
     if (estado.soloAbiertos && !estaAbierto(negocio)) return false;
     if (estado.soloDomicilio && !negocio.aDomicilio) return false;
     if (estado.soloDestacados && !negocio.destacado) return false;
+    if (estado.soloUrgencias && !negocio.urgencias) return false;
     return coincideConBusqueda(negocio, estado.texto);
   });
 }
@@ -131,7 +134,7 @@ function filtrarNegocios(negocios) {
 function hayFiltrosActivos() {
   return Boolean(
     estado.categoria || estado.texto.trim() ||
-    estado.soloAbiertos || estado.soloDomicilio || estado.soloDestacados
+    estado.soloAbiertos || estado.soloDomicilio || estado.soloDestacados || estado.soloUrgencias
   );
 }
 
@@ -277,11 +280,19 @@ function crearBotonTipo(valor, texto) {
  * Invita a registrarse por WhatsApp.
  */
 function crearMensajeTipoVacio(tipo) {
-  const mensaje = 'Hola, me interesa registrar mi negocio (' + tipo.nombre + ') en Conecta Ayotlán';
+  return crearMensajeSeccionVacia(tipo.emoji, 'Todavía no hay negocios de ' + tipo.nombre, tipo.nombre);
+}
+
+/**
+ * Mensaje de sección vacía con botón para registrarse por WhatsApp.
+ * "etiqueta" va en el mensaje prellenado, ej. "(Abarrotes)".
+ */
+function crearMensajeSeccionVacia(emoji, titulo, etiqueta) {
+  const mensaje = 'Hola, me interesa registrar mi negocio (' + etiqueta + ') en Conecta Ayotlán';
   return `
     <div class="col-span-full rounded-2xl bg-stone-50 px-6 py-12 text-center">
-      <p class="text-5xl" aria-hidden="true">${tipo.emoji}</p>
-      <p class="mt-3 text-lg font-extrabold">Todavía no hay negocios de ${tipo.nombre}</p>
+      <p class="text-5xl" aria-hidden="true">${emoji}</p>
+      <p class="mt-3 text-lg font-extrabold">${titulo}</p>
       <p class="mt-1 text-stone-500">¿Tienes uno? Súmalo a Conecta Ayotlán para que todo el pueblo te encuentre.</p>
       <a href="${crearEnlaceWhatsApp(WHATSAPP_ADMIN, mensaje)}" target="_blank" rel="noopener"
          class="mt-5 inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-3 font-bold text-white hover:bg-stone-700">
@@ -299,6 +310,10 @@ function crearMensajeSinResultados() {
   const soloTipo = !estado.texto.trim() && !estado.soloAbiertos && !estado.soloDomicilio && !estado.soloDestacados;
   if (tipo && soloTipo && !todosLosNegocios.some(negocio => negocio.tipo === estado.tipo)) {
     return crearMensajeTipoVacio(tipo);
+  }
+  // Urgencias sin negocios registrados todavía
+  if (estado.soloUrgencias && !todosLosNegocios.some(negocio => negocio.urgencias)) {
+    return crearMensajeSeccionVacia('🚨', 'Todavía no hay negocios de urgencias', 'Urgencias');
   }
 
   const consejo = estado.soloAbiertos
@@ -318,6 +333,7 @@ function crearMensajeSinResultados() {
 function crearTituloResultados() {
   const texto = estado.texto.trim();
   if (texto) return 'Resultados para “' + escaparHTML(texto) + '”';
+  if (estado.soloUrgencias) return '🚨 Urgencias';
   if (estado.categoria === 'comida' && estado.soloAbiertos) return '😋 Comida abierta ahora';
   if (estado.categoria) {
     const categoria = obtenerCategoria(estado.categoria);
@@ -471,6 +487,14 @@ function mostrarAntojos() {
   subirAlInicio();
 }
 
+function mostrarUrgencias() {
+  // "Urgencias" = negocios marcados con "urgencias": true (farmacia de guardia, grúa…)
+  limpiarEstado();
+  estado.soloUrgencias = true;
+  actualizarVista();
+  subirAlInicio();
+}
+
 function buscar(texto) {
   estado.texto = texto;
   actualizarVista();
@@ -483,6 +507,7 @@ function limpiarEstado() {
   estado.soloAbiertos = false;
   estado.soloDomicilio = false;
   estado.soloDestacados = false;
+  estado.soloUrgencias = false;
   elementos.buscador.value = '';
 }
 
@@ -549,6 +574,9 @@ function conectarEventos() {
 
   // Banner "¿Qué se te antoja hoy?"
   elementos.botonAntojo.addEventListener('click', mostrarAntojos);
+
+  // Banner "Urgencias"
+  elementos.botonUrgencias.addEventListener('click', mostrarUrgencias);
 
   // Flechas de los carruseles (se crean después, por eso escuchamos en el contenedor)
   elementos.carruseles.addEventListener('click', evento => {
