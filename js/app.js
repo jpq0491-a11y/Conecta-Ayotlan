@@ -18,6 +18,7 @@
    ------------------------------------------------------------- */
 const estado = {
   categoria: null,       // id de categoría seleccionada, o null
+  tipo: null,            // id del tipo dentro de la categoría (ej. "abarrotes"), o null
   texto: '',             // lo que se escribió en el buscador
   soloAbiertos: false,   // filtro "Abierto ahora"
   soloDomicilio: false,  // filtro "A domicilio"
@@ -42,6 +43,7 @@ const elementos = {
   formBusqueda: document.getElementById('form-busqueda'),
   buscador: document.getElementById('buscador'),
   filaCategorias: document.getElementById('fila-categorias'),
+  filaTipos: document.getElementById('fila-tipos'),
   botonesFiltro: document.querySelectorAll('.filtro'),
   botonLimpiar: document.getElementById('boton-limpiar'),
   botonAntojo: document.getElementById('boton-antojo'),
@@ -69,6 +71,7 @@ const elementos = {
  */
 function crearTextoBuscable(negocio) {
   const categoria = obtenerCategoria(negocio.categoria);
+  const tipo = obtenerTipo(negocio.categoria, negocio.tipo);
   const productos = [
     ...(negocio.menu || []).map(item => item.producto),
     // Catálogo: nombres de grupos y productos (ej. "tablaroca", "carretilla")
@@ -77,6 +80,7 @@ function crearTextoBuscable(negocio) {
   return normalizarTexto([
     negocio.nombre,
     categoria.nombre,
+    tipo ? tipo.nombre : '',
     negocio.subcategoria,
     negocio.descripcion,
     productos
@@ -113,6 +117,7 @@ function coincideConBusqueda(negocio, texto) {
 function filtrarNegocios(negocios) {
   return negocios.filter(negocio => {
     if (estado.categoria && !perteneceACategoria(negocio, estado.categoria)) return false;
+    if (estado.tipo && negocio.tipo !== estado.tipo) return false;
     if (estado.soloAbiertos && !estaAbierto(negocio)) return false;
     if (estado.soloDomicilio && !negocio.aDomicilio) return false;
     if (estado.soloDestacados && !negocio.destacado) return false;
@@ -256,9 +261,46 @@ function crearBotonCategoria(categoria) {
 }
 
 /**
+ * Botón de un tipo dentro de la categoría (ej. "🥫 Abarrotes").
+ * Mismo estilo que los filtros en píldora.
+ */
+function crearBotonTipo(valor, texto) {
+  const activo = (estado.tipo || 'todos') === valor;
+  const clases = activo ? 'bg-stone-900 text-white hover:bg-stone-700' : 'bg-stone-100 hover:bg-stone-200';
+  return `
+    <button type="button" data-tipo="${valor}" aria-pressed="${activo}"
+            class="boton-tactil shrink-0 rounded-full px-4 text-sm font-bold ${clases}">${texto}</button>`;
+}
+
+/**
+ * Mensaje cuando un tipo todavía no tiene negocios, ej. "Abarrotes".
+ * Invita a registrarse por WhatsApp.
+ */
+function crearMensajeTipoVacio(tipo) {
+  const mensaje = 'Hola, me interesa registrar mi negocio (' + tipo.nombre + ') en Conecta Ayotlán';
+  return `
+    <div class="col-span-full rounded-2xl bg-stone-50 px-6 py-12 text-center">
+      <p class="text-5xl" aria-hidden="true">${tipo.emoji}</p>
+      <p class="mt-3 text-lg font-extrabold">Todavía no hay negocios de ${tipo.nombre}</p>
+      <p class="mt-1 text-stone-500">¿Tienes uno? Súmalo a Conecta Ayotlán para que todo el pueblo te encuentre.</p>
+      <a href="${crearEnlaceWhatsApp(WHATSAPP_ADMIN, mensaje)}" target="_blank" rel="noopener"
+         class="mt-5 inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-3 font-bold text-white hover:bg-stone-700">
+        <span class="text-green-500">${ICONO_WHATSAPP}</span> Registrar mi negocio
+      </a>
+    </div>`;
+}
+
+/**
  * Mensaje cuando ningún negocio coincide con los filtros.
  */
 function crearMensajeSinResultados() {
+  // Tipo sin negocios (y sin otros filtros que lo expliquen): invitamos a registrarse.
+  const tipo = estado.tipo && obtenerTipo(estado.categoria, estado.tipo);
+  const soloTipo = !estado.texto.trim() && !estado.soloAbiertos && !estado.soloDomicilio && !estado.soloDestacados;
+  if (tipo && soloTipo && !todosLosNegocios.some(negocio => negocio.tipo === estado.tipo)) {
+    return crearMensajeTipoVacio(tipo);
+  }
+
   const consejo = estado.soloAbiertos
     ? 'Puede que a esta hora estén cerrados. Prueba quitando "Abierto ahora".'
     : 'Prueba con otra palabra o elige otra categoría.';
@@ -279,7 +321,8 @@ function crearTituloResultados() {
   if (estado.categoria === 'comida' && estado.soloAbiertos) return '😋 Comida abierta ahora';
   if (estado.categoria) {
     const categoria = obtenerCategoria(estado.categoria);
-    return categoria.emoji + ' ' + categoria.nombre;
+    const tipo = obtenerTipo(estado.categoria, estado.tipo);
+    return tipo ? tipo.emoji + ' ' + tipo.nombre : categoria.emoji + ' ' + categoria.nombre;
   }
   return 'Resultados';
 }
@@ -300,6 +343,19 @@ function crearSaludo() {
 
 function pintarCategorias() {
   elementos.filaCategorias.innerHTML = CATEGORIAS.map(crearBotonCategoria).join('');
+  pintarTipos();
+}
+
+/**
+ * Fila de tipos ("Todas · Ferretería · Abarrotes…") debajo de las categorías.
+ * Solo aparece si la categoría elegida tiene tipos.
+ */
+function pintarTipos() {
+  const tipos = estado.categoria ? obtenerCategoria(estado.categoria).tipos || [] : [];
+  elementos.filaTipos.classList.toggle('hidden', tipos.length === 0);
+  elementos.filaTipos.classList.toggle('flex', tipos.length > 0);
+  elementos.filaTipos.innerHTML = tipos.length === 0 ? '' :
+    crearBotonTipo('todos', 'Todas') + tipos.map(tipo => crearBotonTipo(tipo.id, tipo.emoji + ' ' + tipo.nombre)).join('');
 }
 
 /**
@@ -389,9 +445,16 @@ function subirAlInicio() {
 function alternarCategoria(idCategoria) {
   // Tocar la categoría que ya está activa la quita.
   estado.categoria = estado.categoria === idCategoria ? null : idCategoria;
+  estado.tipo = null; // al cambiar de categoría se empieza en "Todas"
   actualizarVista();
   // Los botones se vuelven a crear; regresamos el foco al que se tocó.
   elementos.filaCategorias.querySelector('[data-categoria="' + idCategoria + '"]').focus();
+}
+
+function elegirTipo(idTipo) {
+  estado.tipo = idTipo === 'todos' ? null : idTipo;
+  actualizarVista();
+  elementos.filaTipos.querySelector('[data-tipo="' + idTipo + '"]').focus();
 }
 
 function alternarFiltro(nombreFiltro) {
@@ -415,6 +478,7 @@ function buscar(texto) {
 
 function limpiarEstado() {
   estado.categoria = null;
+  estado.tipo = null;
   estado.texto = '';
   estado.soloAbiertos = false;
   estado.soloDomicilio = false;
@@ -469,6 +533,12 @@ function conectarEventos() {
   elementos.filaCategorias.addEventListener('click', evento => {
     const boton = evento.target.closest('[data-categoria]');
     if (boton) alternarCategoria(boton.dataset.categoria);
+  });
+
+  // Fila de tipos (ej. Ferretería, Abarrotes dentro de Tiendas)
+  elementos.filaTipos.addEventListener('click', evento => {
+    const boton = evento.target.closest('[data-tipo]');
+    if (boton) elegirTipo(boton.dataset.tipo);
   });
 
   // Filtros en píldora

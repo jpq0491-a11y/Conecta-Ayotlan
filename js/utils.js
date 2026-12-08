@@ -36,13 +36,22 @@ const IMAGEN_RESPALDO = 'img/placeholder.svg';
    ------------------------------------------------------------- */
 
 // Lista de categorías. El "id" es el que se usa en negocios.json.
+// "tipos" (opcional) divide una categoría en secciones: al tocar la categoría
+// aparece una fila de botones para elegir el tipo. En negocios.json el negocio
+// lleva "tipo" con el id, ej. "tipo": "ferreteria". Los tipos se muestran
+// aunque todavía no tengan negocios.
 const CATEGORIAS = [
   { id: 'comida',     nombre: 'Comida',     emoji: '🌮' },
   { id: 'salud',      nombre: 'Salud',      emoji: '🩺' },
   { id: 'mascotas',   nombre: 'Mascotas',   emoji: '🐾' },
   { id: 'oficios',    nombre: 'Oficios',    emoji: '🔧' },
   { id: 'belleza',    nombre: 'Belleza',    emoji: '💇' },
-  { id: 'tiendas',    nombre: 'Tiendas',    emoji: '🛒' },
+  { id: 'tiendas',    nombre: 'Tiendas',    emoji: '🛒', tipos: [
+    { id: 'ferreteria', nombre: 'Ferretería', emoji: '🔨' },
+    { id: 'abarrotes',  nombre: 'Abarrotes',  emoji: '🥫' },
+    { id: 'farmacia',   nombre: 'Farmacia',   emoji: '💊' },
+    { id: 'papeleria',  nombre: 'Papelería',  emoji: '✏️' }
+  ] },
   { id: 'eventos',    nombre: 'Eventos',    emoji: '🎉' },
   { id: 'transporte', nombre: 'Transporte', emoji: '🚕' },
   { id: 'educacion',  nombre: 'Educación',  emoji: '📚' },
@@ -421,6 +430,14 @@ function perteneceACategoria(negocio, idCategoria) {
 function obtenerCategoria(idCategoria) {
   return CATEGORIAS.find(cat => cat.id === idCategoria)
       || { id: idCategoria, nombre: idCategoria, emoji: '📍' };
+}
+
+/**
+ * Busca un tipo (sección) dentro de una categoría, ej. "ferreteria" en "tiendas".
+ * Regresa undefined si la categoría no tiene ese tipo.
+ */
+function obtenerTipo(idCategoria, idTipo) {
+  return (obtenerCategoria(idCategoria).tipos || []).find(tipo => tipo.id === idTipo);
 }
 
 /**
