@@ -20,7 +20,7 @@ Esta es la **Fase 1**: una página estática sin usuarios ni base de datos. Los 
 
 ## 🧰 Tecnologías
 
-- HTML + [Tailwind CSS](https://tailwindcss.com) (vía CDN)
+- HTML + [Tailwind CSS](https://tailwindcss.com) (compilado en `css/tailwind.css`)
 - JavaScript puro, sin frameworks
 - Google Maps incrustado para los mapas (no necesita clave de API)
 
@@ -29,6 +29,8 @@ Esta es la **Fase 1**: una página estática sin usuarios ni base de datos. Los 
 ```
 ├── index.html          Página principal
 ├── negocio.html        Detalle de un negocio (negocio.html?id=...)
+├── 404.html            Página para direcciones que no existen
+├── css/tailwind.css    Tailwind compilado (no se edita a mano, ver "Estilos")
 ├── css/estilos.css     Estilos extra que Tailwind no cubre
 ├── js/utils.js         Configuración y funciones compartidas (horarios, WhatsApp, carga de datos)
 ├── js/app.js           Lógica de la página principal
@@ -37,7 +39,8 @@ Esta es la **Fase 1**: una página estática sin usuarios ni base de datos. Los 
 ├── img/                Placeholders SVG por categoría y una carpeta por negocio (img/ferreteria_relco/…)
 ├── serve.json          Configuración para probar con `npx serve`
 ├── robots.txt          Indica a Google dónde está el mapa del sitio
-└── scripts/generar-sitemap.js   Crea sitemap.xml en cada deploy
+├── scripts/generar-sitemap.js   Crea sitemap.xml en cada deploy
+└── scripts/tailwind.*  Configuración para compilar Tailwind
 ```
 
 ---
@@ -167,12 +170,26 @@ Ahí también puedes cambiar los mensajes prellenados y la lista de categorías.
 
 ---
 
+## 🎨 Estilos (Tailwind)
+
+Las clases de Tailwind (`bg-stone-900`, `rounded-full`, etc.) vienen de `css/tailwind.css`, que solo incluye las clases que el sitio usa. **Si agregas o cambias clases** en los `.html` o en `js/`, vuelve a generarlo desde la carpeta del proyecto y súbelo junto con tus cambios:
+
+```bash
+npx tailwindcss@3.4.17 -c scripts/tailwind.config.js -i scripts/tailwind.css -o css/tailwind.css --minify
+```
+
+Agregar negocios en `data/negocios.json` **no** requiere este paso.
+
+---
+
 ## 🌐 Dónde vive el sitio (Cloudflare Pages, gratis)
 
 - El sitio vive en **https://www.conecta-ayotlan.com**, publicado con **Cloudflare Pages** (proyecto `conecta-ayotlan`, conectado a GitHub).
 - Para publicar cambios: `git add -A`, `git commit -m "..."` y `git push`. Cloudflare publica solo en 1–2 minutos.
 - Configuración del proyecto en Cloudflare: *Build command* `node scripts/generar-sitemap.js`, *Build output directory* `/`.
 - En cada publicación se genera `sitemap.xml` con una página por negocio. No hay que editarlo a mano.
+- En esa misma publicación se quitan `README.md`, `serve.json`, `.gitignore` y `scripts/`, para que no queden visibles en el sitio (solo pasa en Cloudflare, en tu computadora no se borra nada).
+- Las páginas usan `<base href="/">`, así que las rutas (`css/`, `js/`, `img/`, `data/`) siempre se buscan desde la raíz del sitio.
 - Las páginas de negocio usan direcciones limpias: `/negocio?id=...`. Los enlaces viejos `negocio.html?id=...` redirigen solos.
 
 ### El dominio

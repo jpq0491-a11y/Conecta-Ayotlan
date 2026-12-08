@@ -2,6 +2,8 @@
 <html lang="es-MX">
 <head>
   <meta charset="UTF-8">
+  <!-- Todas las rutas (css/, js/, img/, data/) se buscan desde la raíz del sitio -->
+  <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Conecta Ayotlán · Todo Ayotlán en un solo lugar</title>
   <meta name="description" content="Directorio de negocios y servicios de Ayotlán, Jalisco. Encuentra comida, doctores, veterinarios, oficios y más, y contáctalos por WhatsApp.">
@@ -29,8 +31,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS vía CDN (en la Fase 3 se compilará para que pese menos) -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind CSS compilado (ver README, "Estilos") -->
+  <link rel="stylesheet" href="css/tailwind.css">
   <!-- Estilos extra que Tailwind no cubre -->
   <link rel="stylesheet" href="css/estilos.css">
 </head>

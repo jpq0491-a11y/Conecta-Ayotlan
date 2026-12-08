@@ -1,7 +1,7 @@
 /* =============================================================
    generar-sitemap.js — Crea sitemap.xml para Google
    -------------------------------------------------------------
-   Netlify lo ejecuta solo en cada deploy (ver netlify.toml).
+   Cloudflare Pages lo ejecuta solo en cada publicación.
    Para probarlo en tu computadora:  node scripts/generar-sitemap.js
    ============================================================= */
 
@@ -37,3 +37,14 @@ const xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
 
 fs.writeFileSync(path.join(raiz, 'sitemap.xml'), xml);
 console.log('sitemap.xml generado con ' + direcciones.length + ' páginas');
+
+// En Cloudflare Pages se publica toda la carpeta del proyecto. Ahí (y solo
+// ahí: Cloudflare define CF_PAGES=1) borramos los archivos internos para que
+// no queden visibles en el sitio. En tu computadora no se borra nada.
+if (process.env.CF_PAGES === '1') {
+  const internos = ['README.md', 'serve.json', '.gitignore', 'scripts'];
+  for (const nombre of internos) {
+    fs.rmSync(path.join(raiz, nombre), { recursive: true, force: true });
+  }
+  console.log('Archivos internos quitados de la publicación: ' + internos.join(', '));
+}

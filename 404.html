@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <!-- Todas las rutas (css/, js/, img/, data/) se buscan desde la raíz del sitio -->
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada · Conecta Ayotlán</title>
+  <!-- Que Google no guarde esta página -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bg-white text-stone-900 antialiased">
+
+  <!-- Cloudflare muestra esta página cuando alguien abre una dirección que no existe -->
+  <main class="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-6 text-center">
+    <a href="./" class="flex items-center gap-2" aria-label="Conecta Ayotlán, ir al inicio">
+      <img src="img/favicon.svg" alt="" width="40" height="40" class="h-10 w-10">
+      <span class="text-xl font-extrabold tracking-tight">Conecta <span class="text-green-700">Ayotlán</span></span>
+    </a>
+    <p class="mt-10 text-6xl" aria-hidden="true">🧭</p>
+    <h1 class="mt-4 text-2xl font-extrabold tracking-tight">Esta página no existe</h1>
+    <p class="mt-2 text-stone-600">Puede que el enlace esté mal escrito o que el negocio ya no esté en el directorio.</p>
+    <a href="./" class="mt-8 inline-block rounded-full bg-stone-900 px-6 py-3 font-bold text-white hover:bg-stone-700">
+      Volver al inicio
+    </a>
+  </main>
+
+</body>
+</html>
